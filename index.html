@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El efecto Portugal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap">
+<style>
+/* VOICE  work: an investigation from a newspaper graphics desk, written for hotel revenue managers
+   IDEA   a long-form data feature built like a case: the suspect, two clues, the proof, the verdict
+   PICTURE the shrinking gap: thick dumbbells (Portugal vs international) whose gap falls from 34 to 12 points
+   COLOUR white ground, ink #14110f; Portugal orange leads the marks, international blue, «Non Refund» violet, cool greys; night #0d0e18
+   TYPE   Spectral 600 for headings + Inter for text, labels and figures
+   LAYOUT laptop: title across the top, hero full width, then text beside a wide figure; phone: one column, title, picture, text */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebe7);--ink2:light-dark(#5b5f66,#a5a8b0);--rule:light-dark(#e4e5e8,#272a39);--axis:light-dark(#c2c2c2,#4a4d5a);--panel:light-dark(#f4f5f7,#161827);--prt:light-dark(#f47230,#e76624);--int:light-dark(#257de0,#338ced);--nr:light-dark(#6a4ce2,#9887ef);--neu:light-dark(#d5d7db,#3b3e4b);--neu2:light-dark(#8b8f97,#6c7080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(25px,2.8vw,32px)}h3{font-size:16px;line-height:1.3;margin:0 0 10px}
+p{margin:0 0 1em;max-width:66ch}.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}.muted{color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 8px}.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}.sw.prt{background:var(--prt)}.sw.int{background:var(--int)}.sw.nr{background:var(--nr)}.sw.neu{background:var(--neu)}.sw.neu2{background:var(--neu2)}
+details.tv{margin-top:12px;font-size:14px}details.tv summary{cursor:pointer;color:var(--ink2);min-height:32px}details.tv>div{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+section{border-top:1px solid var(--rule);padding-block:clamp(32px,5vw,60px)}.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap" style="padding-block:clamp(28px,5vw,56px) 10px">
+<style>header h1{max-width:30ch}.hdr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,56px);align-items:end}@media(max-width:820px){.hdr{grid-template-columns:minmax(0,1fr)}}
+.dek{font-size:clamp(17.5px,1.7vw,20px);line-height:1.5;max-width:62ch;margin:0}.ctx{color:var(--ink2);font-size:15px;margin:0;padding-left:16px;border-left:1px solid var(--rule)}</style>
+<h1>El «efecto Portugal» en las cancelaciones es, sobre todo, un espejismo</h1>
+<div class="hdr"><p class="dek">En dos hoteles portugueses, las reservas registradas como nacionales se cancelan 2,4 veces más que las internacionales. Al comparar reservas comparables, la diferencia se reduce a un tercio: la fabrican reservas de grupo que se cancelan en bloque y un país que, a menudo, solo se confirma en recepción.</p>
+<p class="ctx">Por Paula Pérez Monge.<br>117.395 reservas con llegada entre julio de 2015 y agosto de 2017 en un hotel urbano de Lisboa y un resort del Algarve; el 37,5&nbsp;% se canceló. Datos de Antonio, Almeida y Nunes (2019), limpiados con el notebook de la PEC.</p></div>
+</header>
+
+<div class="wrap" style="padding-block:18px 44px">
+<style>
+.db{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr) 96px;column-gap:22px}
+.db-h{font-size:13.5px;color:var(--ink2);padding-bottom:6px}.db-h.r{text-align:right}
+.db-lab{padding:16px 0;font-weight:600;font-size:15.5px;line-height:1.3;border-top:1px solid var(--rule)}.db-lab small{display:block;font-weight:400;color:var(--ink2);font-size:13.5px;margin-top:3px}
+.db-track{position:relative;min-height:88px;border-top:1px solid var(--rule);background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--rule);outline-offset:2px}
+.db-band{position:absolute;top:calc(50% - 4px);height:8px;border-radius:4px;background:color-mix(in srgb,var(--prt) 30%,transparent)}
+.db-dot{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid var(--bg)}.db-dot.prt{background:var(--prt)}.db-dot.int{background:var(--int)}
+.db-val{position:absolute;transform:translateX(-50%);font-size:14px;font-weight:600;white-space:nowrap;line-height:1}.db-val.up{top:calc(50% - 30px)}.db-val.dn{top:calc(50% + 16px)}
+.db-gap{border-top:1px solid var(--rule);padding:18px 0;text-align:right;font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1;white-space:nowrap}.db-gap small{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-top:6px}
+.db-axis{grid-column:2;position:relative;height:26px;border-top:1px solid var(--axis)}.db-axis span{position:absolute;top:5px;transform:translateX(-50%);font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.db-axis span:first-child{transform:none}.db-axis span:last-child{transform:translateX(-100%)}
+@media(max-width:600px){.db{grid-template-columns:minmax(0,1fr) 62px;column-gap:14px}.db-h{display:none}.db-lab{grid-column:1/-1;padding-bottom:2px}.db-track,.db-gap{border-top:0}.db-axis{grid-column:1}}
+.note{font-size:14.5px;color:var(--ink2);max-width:80ch;margin-top:14px}
+</style>
+<div class="legend" aria-hidden="true"><span><i class="sw prt"></i>Reservas registradas como Portugal</span><span><i class="sw int"></i>Reservas internacionales</span></div>
+<div id="hero" class="db" role="group" aria-label="Tasa de cancelación de reservas registradas como Portugal frente a internacionales en tres comparaciones; la diferencia baja de 34 a 17 y a 12 puntos."></div>
+<p class="note">Cada fila compara la tasa de cancelación de ambos grupos. La primera reproduce el gráfico del notebook; las siguientes retiran, paso a paso, las reservas que no son comparables. La tentación ante la primera fila es tratar distinto al cliente nacional: pedirle depósito, aplicarle más overbooking o usar el país en un modelo predictivo. Las cinco pruebas siguientes explican por qué sería un error.</p>
+<details class="tv"><summary>Ver los datos del gráfico</summary><div id="tv-hero"></div></details>
+</div>
+
+<section class="wrap" id="pista1">
+<style>
+.seg{display:grid;grid-template-columns:104px minmax(0,1fr) 78px;gap:12px 14px;align-items:center}.seg-h{font-size:13px;color:var(--ink2)}.seg-h.r{text-align:right;white-space:nowrap}
+.seg-lab{font-weight:600;font-size:15px}.seg-bar{display:flex;gap:2px;height:28px}.seg-val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.seg-part{flex-basis:0;min-width:2px;border-radius:4px;display:flex;align-items:center;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;color:var(--ink)}.seg-part.lab{padding-left:8px}
+.seg-part.nr{background:var(--nr);color:#fff}.seg-part.neu{background:var(--neu)}.seg-part.neu2{background:var(--neu2);color:#fff}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:18px 22px;margin-top:26px}.ficha div{border-top:1px solid var(--rule);padding-top:10px}
+.ficha b{display:block;font-size:clamp(24px,2.4vw,30px);line-height:1.1;font-weight:700}.ficha span{display:block;font-size:14.5px;line-height:1.35}.ficha small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+</style>
+<div class="cols">
+<div>
+<h2>Primera pista: casi un tercio de las reservas «portuguesas» son bloques que casi nunca llegan</h2>
+<p>El 30,1&nbsp;% de las reservas registradas como Portugal tiene depósito «Non Refund», frente al 0,6&nbsp;% de las internacionales. Lo esperable es que un depósito no reembolsable frene las cancelaciones; aquí se cancela el 99,4&nbsp;% de esas reservas, que suman una de cada tres cancelaciones del conjunto. Ojo con el nombre: no es una tarifa que elija el cliente, sino una etiqueta calculada a partir de los pagos registrados antes de la llegada o de la cancelación (Antonio, Almeida y Nunes, 2019).</p>
+<p>Su perfil tampoco es el de un cliente que cambia de planes: encaja con bloques de habitaciones que una agencia reserva con meses de antelación y libera si no los vende. Retirando estas reservas, la brecha baja de 34 a 17 puntos (segunda fila del gráfico inicial).</p>
+</div>
+<figure style="margin:0">
+<div class="legend" aria-hidden="true"><span><i class="sw nr"></i>«Non Refund» (no reembolsable)</span><span><i class="sw neu"></i>Sin depósito</span><span><i class="sw neu2"></i>Reembolsable</span></div>
+<div id="segbars" class="seg" role="group" aria-label="Composición de las reservas por tipo de depósito: 30,1 % Non Refund en Portugal y 0,6 % en internacionales."></div>
+<div id="ficha" class="ficha"></div>
+<details class="tv"><summary>Ver los datos</summary><div id="tv-dep"></div></details>
+</figure>
+</div>
+</section>
+
+<section class="wrap" id="bloques">
+<style>.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.tl{height:320px;margin-top:8px}.mini{height:190px}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink2)}svg .grid{stroke:var(--rule);shape-rendering:crispEdges}svg .base{stroke:var(--axis);shape-rendering:crispEdges}
+svg .b-neu{fill:var(--neu)}svg .b-nr{fill:var(--nr)}svg .xh{stroke:var(--ink2);pointer-events:none}svg .lead{stroke:var(--ink2)}svg text.ann,svg text.end{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg .ln.prt{stroke:var(--prt)}svg .ln.int{stroke:var(--int)}svg .pt{stroke:var(--bg);stroke-width:2}svg .pt.prt{fill:var(--prt)}svg .pt.int{fill:var(--int)}svg .hit{fill:transparent}
+.fcap{font-size:14px;color:var(--ink2);margin:0 0 4px}</style>
+<div class="cols">
+<div>
+<h2>Las cancelaciones no llegan de una en una, llegan en bloque</h2>
+<p>Cada barra del gráfico inferior es un día. Los picos violetas son cancelaciones «Non Refund» registradas a la vez. Los 69 días con 100 o más cancelaciones reúnen un tercio de todas las cancelaciones.</p>
+<p>El 21 de octubre de 2015 se anularon 1.372 reservas: 1.335 eran del mismo agente (código 1) y tenían llegadas previstas entre octubre de 2015 y marzo de 2017, a un ritmo muy regular. No parecen 1.372 personas que cambian de opinión el mismo día, sino un bloque de habitaciones que la agencia libera de una vez.</p>
+</div>
+<figure style="margin:0">
+<p class="fcap">Llegadas previstas de las 1.372 reservas canceladas el 21/10/2015, por mes</p>
+<div id="mini" class="fig mini" role="img" aria-label="Las 1.372 reservas canceladas el 21 de octubre de 2015 tenían llegadas repartidas entre octubre de 2015 y marzo de 2017, con hasta 163 al mes."></div>
+<details class="tv"><summary>Ver los datos</summary><div id="tv-mini"></div></details>
+</figure>
+</div>
+<div class="legend" style="margin-top:22px" aria-hidden="true"><span><i class="sw nr"></i>Cancelaciones «Non Refund»</span><span><i class="sw neu"></i>Resto de cancelaciones</span></div>
+<p class="fcap">Reservas canceladas por día de cancelación</p>
+<div id="tl" class="fig tl" role="img" aria-label="Cancelaciones por día entre octubre de 2014 y agosto de 2017, con picos de cientos de cancelaciones Non Refund en un solo día."></div>
+<details class="tv"><summary>Ver los 10 días con más cancelaciones</summary><div id="tv-tl"></div></details>
+</section>
+
+<section class="wrap" id="pista2">
+<div class="cols">
+<div>
+<h2>Segunda pista: turistas extranjeros que casi nunca cancelan</h2>
+<p>Dentro de cada canal la brecha cambia muchísimo: 12 puntos en las agencias online, pero 68 en turoperadores y 78 en grupos. En esos dos canales las reservas internacionales prácticamente no se cancelan.</p>
+<p>Una sola reserva alemana cancelada de 2.197; ninguna de 560 irlandesas. Ningún grupo real de clientes se comporta así. Lo que cambia entre canales no es el cliente, sino el momento en que se registra su país.</p>
+</div>
+<div>
+<h3>Turoperadores y agencias offline: cancelación por país</h3>
+<p class="fcap">Países con 300 o más reservas en este canal</p>
+<div id="tabto" style="overflow-x:auto"></div>
+</div>
+</div>
+<div class="legend" style="margin-top:30px" aria-hidden="true"><span><i class="sw prt"></i>Portugal</span><span><i class="sw int"></i>Internacional</span></div>
+<p class="fcap">Tasa de cancelación por canal de venta y origen del cliente</p>
+<div id="segdb" class="db" role="group" aria-label="Tasa de cancelación por canal y origen: la diferencia va de 10 puntos en venta directa a 78 en grupos."></div>
+<details class="tv"><summary>Ver los datos</summary><div id="tv-seg"></div></details>
+</section>
+
+<section class="wrap" id="prueba">
+<style>.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:12px}@media(max-width:820px){.sm{grid-template-columns:minmax(0,1fr)}}
+.hb{display:grid;grid-template-columns:minmax(96px,auto) minmax(0,1fr) 56px;column-gap:10px;align-items:center}
+.hb-row{display:contents}.hb-lab{font-size:14.5px;line-height:1.25;padding:7px 0}.hb-track{position:relative;height:34px;display:flex;align-items:center;outline-offset:2px}
+.hb-bar{height:18px;border-radius:0 4px 4px 0;transition:width .45s ease}.hb-bar.prt{background:var(--prt)}.hb-bar.int{background:var(--int)}.hb-val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14.5px}
+.hb-ref{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--ink2)}.hb-reflab{font-size:13px;color:var(--ink2);padding-right:6px;white-space:nowrap;transform:translateX(-100%)}</style>
+<div class="cols">
+<div>
+<h2>La prueba del check-in: quien no pasa por recepción suele quedar registrado como portugués</h2>
+<p>Los autores del conjunto de datos advierten de que es habitual que el hotel no conozca la nacionalidad correcta del cliente hasta el check-in, y señalan el país entre las variables cuya distribución difiere entre reservas canceladas y no canceladas (Antonio, Almeida y Nunes, 2019, apartado 2). Las reservas «No-Show» permiten comprobarlo: no se cancelaron, pero tampoco pasaron por recepción.</p>
+</div>
+<div>
+<p>En turoperadores, el 98,7&nbsp;% de los no-show figura como Portugal, igual que el 98,1&nbsp;% de las canceladas, frente al 23,4&nbsp;% de las reservas que sí hicieron el check-in. En grupos ocurre lo mismo.</p>
+<p>El país depende, por tanto, del desenlace de la reserva: la variable lleva dentro la respuesta. En las agencias online, donde el cliente escribe su país al reservar, el efecto es mucho menor.</p>
+</div>
+</div>
+<p class="fcap" style="margin-top:8px">Porcentaje de reservas registradas como Portugal según cómo terminó la reserva</p>
+<div id="sm" class="sm"></div>
+<details class="tv"><summary>Ver los datos</summary><div id="tv-sm"></div></details>
+</section>
+
+<section class="wrap" id="online">
+<div class="cols">
+<div>
+<h2>Comparando lo comparable, Portugal deja de ser un caso aparte</h2>
+<p>En las agencias online el país es más fiable, porque lo introduce el propio cliente. Ahí Portugal (46,3&nbsp;%) cancela como Italia (45,8&nbsp;%) o Brasil (45,5&nbsp;%).</p>
+<p>Queda una diferencia de 12 puntos con la media internacional, un tercio de la que sugería el primer gráfico. Puede ser real, porque un viaje doméstico es más fácil de anular, y no es igual en los dos hoteles: 6 puntos en el urbano y 21 en el resort. Es una pregunta nueva que el explorador del final permite ver.</p>
+</div>
+<figure style="margin:0">
+<p class="fcap">Tasa de cancelación en agencias online (países con 1.000 o más reservas)</p>
+<div id="ota" class="hb" role="group" aria-label="Tasa de cancelación en agencias online por país: Portugal 46,3 %, Italia 45,8 %, Brasil 45,5 %, hasta Países Bajos 23,0 %."></div>
+<details class="tv"><summary>Ver los datos</summary><div id="tv-ota"></div></details>
+</figure>
+</div>
+</section>
+
+<section class="wrap" id="antelacion">
+<style>.lc{height:340px}</style>
+<div class="cols">
+<div>
+<h2>Lo que sí pesa: la antelación</h2>
+<p>La variable que mejor ordena el riesgo es el tiempo entre la reserva y la llegada. En reservas online sin depósito, la cancelación pasa del 8,1&nbsp;% en las hechas la última semana al 49,2&nbsp;% en las hechas con seis meses a un año en clientes internacionales, y del 11,7&nbsp;% al 73,4&nbsp;% en los registrados como Portugal.</p>
+<p>El patrón se repite en los dos hoteles. Es una asociación, no una causa: una reserva hecha con mucha antelación tiene más tiempo para cancelarse.</p>
+</div>
+<figure style="margin:0">
+<div class="legend" aria-hidden="true"><span><i class="sw prt"></i>Portugal</span><span><i class="sw int"></i>Internacional</span></div>
+<p class="fcap">Tasa de cancelación según los días de antelación (agencias online, sin depósito)</p>
+<div id="lc" class="fig lc" role="img" aria-label="La tasa de cancelación crece con la antelación en ambos orígenes: de 8,1 a 49,2 % en internacionales y de 11,7 a 73,4 % en Portugal."></div>
+<details class="tv"><summary>Ver los datos</summary><div id="tv-lc"></div></details>
+</figure>
+</div>
+</section>
+
+<section class="wrap" id="decision">
+<style>.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:8px 0 30px}@media(max-width:820px){.recs{grid-template-columns:minmax(0,1fr)}}
+.recs h3{font-size:18px}.recs p{font-size:15.5px;margin:0}.lim{columns:2 22em;column-gap:40px;padding-left:1.1em;margin:0;font-size:15.5px}.lim li{break-inside:avoid;margin-bottom:8px}</style>
+<h2>Qué hacer con esto</h2>
+<div class="recs">
+<div><h3>Gestionar el riesgo por canal y antelación, no por nacionalidad</h3><p>Las políticas de depósito y de overbooking deberían depender de cuándo y por dónde llega la reserva, que es lo que de verdad ordena el riesgo.</p></div>
+<div><h3>Separar los bloques de grupo de las reservas individuales</h3><p>Con fechas de liberación pactadas y previstos en la ocupación como lo que son: bloqueos de una agencia, no clientes indecisos.</p></div>
+<div><h3>Arreglar el dato antes de modelizar</h3><p>Registrar el país al reservar, marcar las reservas de grupo y documentar qué significa «Non Refund». Hasta entonces, el país no debería entrar en un modelo de cancelaciones.</p></div>
+</div>
+<h3>Lo que estos datos no permiten afirmar</h3>
+<ul class="lim">
+<li>Son solo dos hoteles y el periodo 2015–2017: los porcentajes no se pueden generalizar.</li>
+<li>Cómo registra el país el sistema del hotel es una inferencia coherente con los datos y con la advertencia de los autores, no un proceso documentado.</li>
+<li>Sin identificador de reserva, las filas idénticas probablemente son habitaciones de un grupo, aunque podrían ser duplicados.</li>
+<li>«Bloque» es nuestra lectura del patrón (mismo agente, misma fecha, filas idénticas): el conjunto de datos clasifica la mayoría de estas reservas como «Transient», no como «Contract», el tipo asociado a cupos.</li>
+<li>La brecha que queda en las agencias online (12 puntos; 6 en el hotel urbano y 21 en el resort) puede ser real y merece un análisis propio.</li>
+</ul>
+</section>
+
+<section class="wrap" id="explora">
+<style>.filters{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;margin:6px 0 20px}
+.filters fieldset{border:0;margin:0;padding:0}.filters legend,.filters label.t{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+.seg-ctl{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}.seg-ctl label{position:relative}.seg-ctl input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg-ctl span{display:block;padding:10px 14px;min-height:44px;font-size:15px;cursor:pointer;border-left:1px solid var(--axis)}.seg-ctl label:first-child span{border-left:0}
+.seg-ctl input:checked+span{background:var(--ink);color:var(--bg);font-weight:600}.seg-ctl input:focus-visible+span{outline:2px solid var(--int);outline-offset:-3px}
+select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--axis);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15.5px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--ink)}
+.out{font-size:clamp(17px,1.6vw,19px);line-height:1.5;max-width:70ch;min-height:3em}.out b{font-weight:700}
+.xg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}@media(max-width:820px){.xg{grid-template-columns:minmax(0,1fr)}}</style>
+<h2>Compruébalo en tu segmento</h2>
+<p>Elige hotel y canal, y decide si incluir las reservas «Non Refund». Las cifras se recalculan con las 116.928 reservas de país conocido; los tramos con menos de 50 reservas no se dibujan.</p>
+<div class="filters">
+<fieldset><legend>Hotel</legend><div class="seg-ctl">
+<label><input type="radio" name="hotel" id="h-all" value="all" checked><span>Ambos</span></label>
+<label><input type="radio" name="hotel" id="h-city" value="City Hotel"><span>Ciudad</span></label>
+<label><input type="radio" name="hotel" id="h-resort" value="Resort Hotel"><span>Resort</span></label>
+</div></fieldset>
+<div><label class="t" for="canal">Canal</label><select id="canal">
+<option value="all">Todos los canales</option><option value="Online TA">Agencias online</option><option value="Offline TA/TO">Turoperadores y agencias offline</option><option value="Groups">Grupos</option><option value="Direct">Directa</option><option value="Corporate">Empresas</option><option value="Otros">Otros (aviación, cortesía)</option>
+</select></div>
+<label class="chk" for="sinnr"><input type="checkbox" id="sinnr">Excluir las reservas «Non Refund»</label>
+</div>
+<p id="xout" class="out" aria-live="polite"></p>
+<div class="xg">
+<figure style="margin:0"><p class="fcap">Tasa de cancelación en la selección</p><div id="xbars" class="hb"></div><p class="fcap" style="margin-top:22px">Detalle por días de antelación</p><div id="tv-x" style="overflow-x:auto"></div></figure>
+<figure style="margin:0"><div class="legend" aria-hidden="true"><span><i class="sw prt"></i>Portugal</span><span><i class="sw int"></i>Internacional</span></div><p class="fcap">Según los días de antelación</p><div id="xlc" class="fig lc" role="img" aria-label="Tasa de cancelación por antelación para la selección elegida."></div></figure>
+</div>
+</section>
+
+<footer class="wrap" style="border-top:1px solid var(--rule);padding-block:32px 48px;font-size:14.5px;color:var(--ink2)">
+<style>footer p{max-width:90ch}</style>
+<p><b style="color:var(--ink)">Método.</b> Datos: Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <i>Data in Brief</i>, 22, 41–49. Limpieza y análisis en R (notebook hotel_bookings.R): se eliminan las reservas con 5 o más adultos, niños o bebés, con ADR igual o inferior a 0 o superior a 1.000 y las estancias sin noches o sin huéspedes; quedan 117.395. Las 467 reservas sin país se excluyen de las comparaciones por origen. Tasa de cancelación: reservas canceladas entre reservas del grupo.</p>
+<p><b style="color:var(--ink)">Autoría.</b> Paula Pérez Monge. PEC 3, Visualización de Datos. Máster Universitario en Ciencia de Datos (UOC).</p>
+<p><b style="color:var(--ink)">Herramientas.</b> Exploración y agregados en R (ggplot2, dplyr); los datos de esta página salen de la sección 10 del notebook (datos_viz.json). Visualización en HTML, CSS y D3.js 7. Paleta validada para daltonismo.</p>
+</footer>
+
+<div id="tip" aria-hidden="true" hidden></div>
+<style>#tip{position:fixed;z-index:10;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 11px;font-size:13.5px;line-height:1.45;max-width:280px}
+#tip .tt{font-weight:600;margin-bottom:3px}#tip .tr{display:flex;align-items:baseline;gap:7px}#tip b{font-weight:700;font-variant-numeric:tabular-nums}#tip span{color:var(--ink2)}#tip .k{width:12px;height:2px;flex:none;align-self:center}#tip .k.prt{background:var(--prt)}#tip .k.int{background:var(--int)}#tip .k.nr{background:var(--nr)}#tip .k.neu{background:var(--neu2)}</style>
+
+<script id="datos" type="application/json">{"n":117395,"c":44009,"hot":[["City Hotel",78089,32972],["Resort Hotel",39306,11037]],"dep":[{"o":"INT","d":"No Deposit","n":69393,"p":0.99269},{"o":"INT","d":"Non Refund","n":397,"p":0.00568},{"o":"INT","d":"Refundable","n":114,"p":0.00163},{"o":"PRT","d":"No Deposit","n":32801,"p":0.69754},{"o":"PRT","d":"Non Refund","n":14175,"p":0.30144},{"o":"PRT","d":"Refundable","n":48,"p":0.00102}],"depR":[{"d":"No Deposit","n":102647,"r":0.2872},{"d":"Non Refund","n":14586,"r":0.99362},{"d":"Refundable","n":162,"r":0.22222}],"perfil":{"NR":{"reservas":14586,"cancelacion":0.99362,"pct_city_hotel":0.88215,"pct_grupos_o_TO":0.97196,"pct_portugal":0.97276,"pct_contract":0.0373,"antelacion_mediana":183,"peticiones_medias":0.00178,"pct_filas_identicas":0.98149},"Resto":{"reservas":102809,"cancelacion":0.28709,"pct_city_hotel":0.6344,"pct_grupos_o_TO":0.28464,"pct_portugal":0.32093,"pct_contract":0.03411,"antelacion_mediana":58,"peticiones_medias":0.65175,"pct_filas_identicas":0.2485}},"dias":[["2014-10-17",180,0],["2015-01-01",223,540],["2015-01-02",1,0],["2015-01-20",2,0],["2015-01-21",1,90],["2015-01-22",6,0],["2015-01-28",1,0],["2015-01-29",1,0],["2015-01-30",0,67],["2015-02-02",2,0],["2015-02-05",4,0],["2015-02-06",1,0],["2015-02-09",1,0],["2015-02-10",2,0],["2015-02-11",3,0],["2015-02-12",1,0],["2015-02-17",2,0],["2015-02-19",1,0],["2015-02-20",1,19],["2015-02-23",2,0],["2015-02-24",1,0],["2015-02-25",2,0],["2015-02-26",1,0],["2015-02-27",1,0],["2015-03-03",12,26],["2015-03-04",2,0],["2015-03-05",1,0],["2015-03-06",2,0],["2015-03-09",4,0],["2015-03-10",1,0],["2015-03-11",1,0],["2015-03-12",1,0],["2015-03-13",1,0],["2015-03-17",4,0],["2015-03-18",1,0],["2015-03-23",0,1],["2015-03-24",3,0],["2015-03-25",2,15],["2015-03-28",1,0],["2015-03-29",1,0],["2015-03-30",1,0],["2015-03-31",4,0],["2015-04-02",3,15],["2015-04-03",2,0],["2015-04-04",8,0],["2015-04-05",6,0],["2015-04-06",4,0],["2015-04-07",1,0],["2015-04-08",3,0],["2015-04-10",5,0],["2015-04-11",3,0],["2015-04-13",2,0],["2015-04-14",3,0],["2015-04-15",9,0],["2015-04-16",7,0],["2015-04-17",2,0],["2015-04-18",2,0],["2015-04-20",6,0],["2015-04-21",1,0],["2015-04-22",7,0],["2015-04-23",3,0],["2015-04-24",4,0],["2015-04-25",1,0],["2015-04-27",1,0],["2015-04-28",0,25],["2015-04-29",7,20],["2015-04-30",1,0],["2015-05-01",9,0],["2015-05-04",3,0],["2015-05-05",4,0],["2015-05-06",6,0],["2015-05-07",6,0],["2015-05-08",3,0],["2015-05-09",4,0],["2015-05-11",5,0],["2015-05-12",11,0],["2015-05-13",13,0],["2015-05-14",10,40],["2015-05-15",1,0],["2015-05-16",3,0],["2015-05-18",12,0],["2015-05-19",8,25],["2015-05-20",8,0],["2015-05-21",3,0],["2015-05-22",10,0],["2015-05-23",8,0],["2015-05-25",6,0],["2015-05-26",2,0],["2015-05-27",10,0],["2015-05-28",6,22],["2015-05-29",33,0],["2015-05-30",3,0],["2015-06-01",13,0],["2015-06-02",10,0],["2015-06-03",9,0],["2015-06-04",6,0],["2015-06-05",7,0],["2015-06-06",3,0],["2015-06-08",10,0],["2015-06-09",35,0],["2015-06-10",4,0],["2015-06-11",13,0],["2015-06-12",10,0],["2015-06-13",4,0],["2015-06-14",1,0],["2015-06-15",31,22],["2015-06-16",21,23],["2015-06-17",60,40],["2015-06-18",7,0],["2015-06-19",14,0],["2015-06-20",8,0],["2015-06-22",16,0],["2015-06-23",22,0],["2015-06-24",6,0],["2015-06-25",15,0],["2015-06-26",27,40],["2015-06-27",29,0],["2015-06-29",42,54],["2015-06-30",47,17],["2015-07-01",12,0],["2015-07-02",12,450],["2015-07-03",18,62],["2015-07-04",7,0],["2015-07-06",423,360],["2015-07-07",38,0],["2015-07-08",14,59],["2015-07-09",13,50],["2015-07-10",42,0],["2015-07-11",9,0],["2015-07-12",3,0],["2015-07-13",16,0],["2015-07-14",17,0],["2015-07-15",13,0],["2015-07-16",36,0],["2015-07-17",20,12],["2015-07-18",24,0],["2015-07-20",21,0],["2015-07-21",23,0],["2015-07-22",58,40],["2015-07-23",83,96],["2015-07-24",6,0],["2015-07-25",9,43],["2015-07-27",18,0],["2015-07-28",17,0],["2015-07-29",38,0],["2015-07-30",28,25],["2015-07-31",44,27],["2015-08-01",61,0],["2015-08-03",9,0],["2015-08-04",29,28],["2015-08-05",19,0],["2015-08-06",59,0],["2015-08-07",12,0],["2015-08-08",8,0],["2015-08-09",3,0],["2015-08-10",32,30],["2015-08-11",18,62],["2015-08-12",19,12],["2015-08-13",31,5],["2015-08-14",44,28],["2015-08-15",6,0],["2015-08-17",28,55],["2015-08-18",23,18],["2015-08-19",16,0],["2015-08-20",23,0],["2015-08-21",12,117],["2015-08-22",26,0],["2015-08-23",1,0],["2015-08-24",24,0],["2015-08-25",31,0],["2015-08-26",16,0],["2015-08-27",11,0],["2015-08-28",16,10],["2015-08-29",5,0],["2015-08-31",27,46],["2015-09-01",36,0],["2015-09-02",11,27],["2015-09-03",18,0],["2015-09-04",21,30],["2015-09-05",17,0],["2015-09-06",2,0],["2015-09-07",23,16],["2015-09-08",27,0],["2015-09-09",39,144],["2015-09-10",14,10],["2015-09-11",34,5],["2015-09-12",11,0],["2015-09-13",1,0],["2015-09-14",48,0],["2015-09-15",15,48],["2015-09-16",26,14],["2015-09-17",25,38],["2015-09-18",16,0],["2015-09-19",4,0],["2015-09-20",2,0],["2015-09-21",29,0],["2015-09-22",19,24],["2015-09-23",9,0],["2015-09-24",14,42],["2015-09-25",8,0],["2015-09-26",7,0],["2015-09-27",3,0],["2015-09-28",63,20],["2015-09-29",9,8],["2015-09-30",22,18],["2015-10-01",20,0],["2015-10-02",25,17],["2015-10-03",7,0],["2015-10-04",4,0],["2015-10-05",26,0],["2015-10-06",11,0],["2015-10-07",28,38],["2015-10-08",35,0],["2015-10-09",18,2],["2015-10-10",47,5],["2015-10-12",14,55],["2015-10-13",21,20],["2015-10-14",18,20],["2015-10-15",6,25],["2015-10-16",15,63],["2015-10-17",13,0],["2015-10-18",2,0],["2015-10-19",36,69],["2015-10-20",19,20],["2015-10-21",15,1357],["2015-10-22",9,57],["2015-10-23",15,66],["2015-10-24",7,0],["2015-10-26",23,17],["2015-10-27",7,65],["2015-10-28",21,18],["2015-10-29",26,0],["2015-10-30",15,0],["2015-10-31",5,0],["2015-11-01",6,0],["2015-11-02",11,8],["2015-11-03",11,34],["2015-11-04",7,40],["2015-11-05",14,0],["2015-11-06",19,40],["2015-11-07",6,0],["2015-11-09",31,25],["2015-11-10",15,0],["2015-11-11",11,116],["2015-11-12",22,0],["2015-11-13",15,0],["2015-11-14",34,0],["2015-11-16",25,77],["2015-11-17",61,141],["2015-11-18",16,0],["2015-11-19",21,25],["2015-11-20",9,20],["2015-11-21",9,0],["2015-11-22",1,0],["2015-11-23",36,36],["2015-11-24",41,6],["2015-11-25",9,0],["2015-11-26",23,0],["2015-11-27",9,0],["2015-11-28",9,0],["2015-11-30",44,0],["2015-12-01",14,12],["2015-12-02",43,68],["2015-12-03",16,32],["2015-12-04",12,0],["2015-12-05",6,0],["2015-12-06",1,0],["2015-12-07",17,0],["2015-12-08",11,0],["2015-12-09",31,46],["2015-12-10",15,55],["2015-12-11",14,31],["2015-12-12",12,0],["2015-12-13",9,0],["2015-12-14",15,60],["2015-12-15",17,25],["2015-12-16",15,0],["2015-12-17",4,48],["2015-12-18",6,385],["2015-12-19",12,0],["2015-12-20",10,0],["2015-12-21",11,0],["2015-12-22",78,0],["2015-12-23",26,40],["2015-12-24",3,0],["2015-12-25",9,19],["2015-12-26",26,0],["2015-12-27",11,0],["2015-12-28",19,1],["2015-12-29",15,65],["2015-12-30",19,15],["2015-12-31",12,0],["2016-01-01",10,0],["2016-01-02",7,0],["2016-01-03",21,0],["2016-01-04",31,0],["2016-01-05",45,50],["2016-01-06",25,164],["2016-01-07",37,20],["2016-01-08",28,76],["2016-01-09",30,0],["2016-01-10",21,0],["2016-01-11",44,40],["2016-01-12",32,0],["2016-01-13",33,0],["2016-01-14",42,24],["2016-01-15",34,0],["2016-01-16",63,73],["2016-01-17",17,0],["2016-01-18",82,511],["2016-01-19",68,133],["2016-01-20",57,9],["2016-01-21",45,29],["2016-01-22",43,95],["2016-01-23",24,0],["2016-01-24",27,0],["2016-01-25",49,10],["2016-01-26",48,58],["2016-01-27",25,0],["2016-01-28",78,43],["2016-01-29",40,7],["2016-01-30",24,0],["2016-01-31",17,0],["2016-02-01",48,174],["2016-02-02",47,1],["2016-02-03",52,39],["2016-02-04",40,22],["2016-02-05",70,0],["2016-02-06",21,0],["2016-02-07",20,0],["2016-02-08",46,0],["2016-02-09",54,240],["2016-02-10",33,72],["2016-02-11",33,0],["2016-02-12",53,16],["2016-02-13",49,0],["2016-02-14",50,0],["2016-02-15",46,0],["2016-02-16",54,0],["2016-02-17",51,0],["2016-02-18",42,0],["2016-02-19",36,0],["2016-02-20",45,0],["2016-02-21",18,0],["2016-02-22",59,23],["2016-02-23",39,70],["2016-02-24",57,0],["2016-02-25",70,50],["2016-02-26",44,0],["2016-02-27",111,0],["2016-02-28",76,0],["2016-02-29",52,24],["2016-03-01",82,30],["2016-03-02",61,12],["2016-03-03",45,0],["2016-03-04",99,0],["2016-03-05",39,0],["2016-03-06",28,0],["2016-03-07",50,13],["2016-03-08",50,0],["2016-03-09",50,40],["2016-03-10",36,0],["2016-03-11",41,3],["2016-03-12",36,0],["2016-03-13",25,0],["2016-03-14",67,103],["2016-03-15",41,218],["2016-03-16",48,34],["2016-03-17",29,0],["2016-03-18",65,63],["2016-03-19",27,0],["2016-03-20",38,0],["2016-03-21",78,0],["2016-03-22",59,0],["2016-03-23",44,17],["2016-03-24",46,0],["2016-03-25",38,0],["2016-03-26",26,0],["2016-03-27",29,0],["2016-03-28",75,0],["2016-03-29",66,46],["2016-03-30",49,1],["2016-03-31",60,6],["2016-04-01",44,0],["2016-04-02",31,0],["2016-04-03",37,0],["2016-04-04",76,181],["2016-04-05",34,0],["2016-04-06",50,0],["2016-04-07",33,1],["2016-04-08",44,0],["2016-04-09",45,0],["2016-04-10",36,0],["2016-04-11",50,38],["2016-04-12",47,15],["2016-04-13",67,28],["2016-04-14",35,0],["2016-04-15",50,25],["2016-04-16",34,0],["2016-04-17",32,121],["2016-04-18",57,0],["2016-04-19",57,0],["2016-04-20",37,0],["2016-04-21",43,0],["2016-04-22",39,0],["2016-04-23",45,0],["2016-04-24",34,0],["2016-04-25",43,0],["2016-04-26",38,0],["2016-04-27",52,140],["2016-04-28",41,14],["2016-04-29",37,0],["2016-04-30",31,0],["2016-05-01",22,0],["2016-05-02",57,0],["2016-05-03",47,49],["2016-05-04",53,34],["2016-05-05",59,50],["2016-05-06",66,22],["2016-05-07",13,0],["2016-05-08",21,0],["2016-05-09",45,16],["2016-05-10",48,30],["2016-05-11",45,0],["2016-05-12",31,0],["2016-05-13",38,0],["2016-05-14",29,0],["2016-05-15",19,0],["2016-05-16",45,0],["2016-05-17",43,0],["2016-05-18",54,1],["2016-05-19",37,0],["2016-05-20",33,0],["2016-05-21",17,0],["2016-05-22",31,0],["2016-05-23",62,0],["2016-05-24",40,10],["2016-05-25",42,8],["2016-05-26",21,0],["2016-05-27",58,0],["2016-05-28",19,1],["2016-05-29",19,0],["2016-05-30",42,6],["2016-05-31",42,0],["2016-06-01",17,0],["2016-06-02",146,0],["2016-06-03",18,10],["2016-06-04",14,0],["2016-06-05",37,0],["2016-06-06",36,2],["2016-06-07",39,20],["2016-06-08",34,0],["2016-06-09",42,0],["2016-06-10",33,0],["2016-06-11",15,0],["2016-06-12",31,0],["2016-06-13",54,0],["2016-06-14",54,14],["2016-06-15",58,0],["2016-06-16",50,0],["2016-06-17",31,14],["2016-06-18",13,0],["2016-06-19",41,0],["2016-06-20",104,50],["2016-06-21",56,0],["2016-06-22",40,0],["2016-06-23",22,0],["2016-06-24",37,0],["2016-06-25",17,0],["2016-06-26",43,0],["2016-06-27",40,0],["2016-06-28",30,40],["2016-06-29",38,0],["2016-06-30",38,0],["2016-07-01",32,0],["2016-07-02",22,0],["2016-07-03",27,0],["2016-07-04",47,0],["2016-07-05",44,0],["2016-07-06",36,0],["2016-07-07",41,19],["2016-07-08",48,0],["2016-07-09",29,0],["2016-07-10",23,0],["2016-07-11",37,0],["2016-07-12",24,20],["2016-07-13",59,88],["2016-07-14",34,0],["2016-07-15",33,0],["2016-07-16",36,0],["2016-07-17",27,0],["2016-07-18",53,32],["2016-07-19",67,0],["2016-07-20",46,0],["2016-07-21",43,20],["2016-07-22",40,0],["2016-07-23",22,0],["2016-07-24",33,0],["2016-07-25",52,0],["2016-07-26",45,0],["2016-07-27",37,0],["2016-07-28",53,0],["2016-07-29",43,1],["2016-07-30",23,0],["2016-07-31",32,0],["2016-08-01",41,0],["2016-08-02",72,0],["2016-08-03",51,10],["2016-08-04",35,0],["2016-08-05",33,0],["2016-08-06",31,0],["2016-08-07",16,0],["2016-08-08",51,0],["2016-08-09",38,0],["2016-08-10",44,0],["2016-08-11",44,40],["2016-08-12",18,10],["2016-08-13",22,0],["2016-08-14",17,0],["2016-08-15",39,0],["2016-08-16",48,0],["2016-08-17",34,29],["2016-08-18",46,0],["2016-08-19",45,0],["2016-08-20",28,0],["2016-08-21",30,0],["2016-08-22",40,0],["2016-08-23",59,0],["2016-08-24",59,0],["2016-08-25",58,0],["2016-08-26",37,0],["2016-08-27",16,0],["2016-08-28",14,0],["2016-08-29",47,17],["2016-08-30",47,20],["2016-08-31",50,8],["2016-09-01",51,0],["2016-09-02",80,0],["2016-09-03",34,0],["2016-09-04",38,0],["2016-09-05",48,0],["2016-09-06",194,17],["2016-09-07",47,6],["2016-09-08",37,0],["2016-09-09",38,0],["2016-09-10",17,0],["2016-09-11",23,0],["2016-09-12",44,0],["2016-09-13",39,0],["2016-09-14",41,0],["2016-09-15",83,0],["2016-09-16",36,0],["2016-09-17",35,0],["2016-09-18",27,0],["2016-09-19",46,0],["2016-09-20",71,115],["2016-09-21",32,0],["2016-09-22",50,0],["2016-09-23",62,0],["2016-09-24",21,0],["2016-09-25",31,0],["2016-09-26",49,30],["2016-09-27",34,15],["2016-09-28",52,0],["2016-09-29",64,0],["2016-09-30",32,0],["2016-10-01",28,0],["2016-10-02",24,0],["2016-10-03",43,0],["2016-10-04",42,0],["2016-10-05",31,0],["2016-10-06",67,0],["2016-10-07",106,0],["2016-10-08",35,0],["2016-10-09",45,0],["2016-10-10",70,0],["2016-10-11",46,0],["2016-10-12",44,0],["2016-10-13",45,0],["2016-10-14",31,1],["2016-10-15",28,0],["2016-10-16",29,0],["2016-10-17",57,24],["2016-10-18",43,35],["2016-10-19",34,0],["2016-10-20",30,0],["2016-10-21",106,30],["2016-10-22",35,0],["2016-10-23",27,0],["2016-10-24",45,0],["2016-10-25",48,1],["2016-10-26",55,30],["2016-10-27",64,0],["2016-10-28",64,0],["2016-10-29",24,0],["2016-10-30",18,0],["2016-10-31",34,0],["2016-11-01",45,0],["2016-11-02",60,0],["2016-11-03",29,0],["2016-11-04",33,0],["2016-11-05",23,0],["2016-11-06",29,0],["2016-11-07",60,0],["2016-11-08",26,0],["2016-11-09",37,0],["2016-11-10",29,0],["2016-11-11",34,0],["2016-11-12",14,0],["2016-11-13",29,0],["2016-11-14",56,0],["2016-11-15",28,24],["2016-11-16",26,0],["2016-11-17",29,5],["2016-11-18",46,0],["2016-11-19",33,0],["2016-11-20",28,0],["2016-11-21",90,117],["2016-11-22",47,0],["2016-11-23",48,0],["2016-11-24",48,14],["2016-11-25",62,651],["2016-11-26",19,0],["2016-11-27",29,1],["2016-11-28",40,0],["2016-11-29",30,6],["2016-11-30",36,0],["2016-12-01",14,0],["2016-12-02",49,20],["2016-12-03",36,0],["2016-12-04",30,0],["2016-12-05",44,0],["2016-12-06",36,0],["2016-12-07",60,323],["2016-12-08",39,0],["2016-12-09",34,124],["2016-12-10",20,0],["2016-12-11",26,0],["2016-12-12",78,94],["2016-12-13",53,143],["2016-12-14",47,0],["2016-12-15",37,29],["2016-12-16",40,25],["2016-12-17",23,0],["2016-12-18",25,0],["2016-12-19",52,0],["2016-12-20",35,20],["2016-12-21",35,80],["2016-12-22",61,0],["2016-12-23",31,50],["2016-12-24",18,0],["2016-12-25",13,0],["2016-12-26",26,0],["2016-12-27",81,15],["2016-12-28",39,0],["2016-12-29",39,0],["2016-12-30",38,0],["2016-12-31",16,0],["2017-01-01",22,0],["2017-01-02",33,0],["2017-01-03",52,25],["2017-01-04",47,0],["2017-01-05",66,0],["2017-01-06",83,36],["2017-01-07",45,0],["2017-01-08",41,0],["2017-01-09",85,0],["2017-01-10",77,55],["2017-01-11",76,1],["2017-01-12",74,58],["2017-01-13",41,0],["2017-01-14",36,0],["2017-01-15",58,0],["2017-01-16",49,0],["2017-01-17",56,0],["2017-01-18",44,120],["2017-01-19",52,81],["2017-01-20",56,133],["2017-01-21",38,0],["2017-01-22",27,0],["2017-01-23",46,11],["2017-01-24",88,196],["2017-01-25",71,0],["2017-01-26",76,0],["2017-01-27",51,65],["2017-01-28",49,1],["2017-01-29",49,0],["2017-01-30",43,0],["2017-01-31",57,140],["2017-02-01",62,0],["2017-02-02",68,175],["2017-02-03",51,85],["2017-02-04",40,0],["2017-02-05",47,0],["2017-02-06",65,77],["2017-02-07",73,0],["2017-02-08",62,0],["2017-02-09",101,17],["2017-02-10",68,35],["2017-02-11",37,0],["2017-02-12",52,0],["2017-02-13",54,28],["2017-02-14",54,0],["2017-02-15",66,40],["2017-02-16",57,7],["2017-02-17",53,20],["2017-02-18",36,0],["2017-02-19",49,0],["2017-02-20",54,0],["2017-02-21",92,0],["2017-02-22",56,0],["2017-02-23",50,17],["2017-02-24",62,0],["2017-02-25",69,0],["2017-02-26",34,0],["2017-02-27",43,0],["2017-02-28",50,38],["2017-03-01",63,0],["2017-03-02",38,27],["2017-03-03",51,0],["2017-03-04",34,0],["2017-03-05",36,0],["2017-03-06",85,0],["2017-03-07",81,0],["2017-03-08",65,0],["2017-03-09",38,12],["2017-03-10",58,16],["2017-03-11",25,0],["2017-03-12",43,0],["2017-03-13",55,0],["2017-03-14",47,0],["2017-03-15",48,0],["2017-03-16",48,0],["2017-03-17",43,0],["2017-03-18",26,0],["2017-03-19",40,0],["2017-03-20",63,8],["2017-03-21",53,25],["2017-03-22",48,0],["2017-03-23",43,0],["2017-03-24",48,0],["2017-03-25",45,0],["2017-03-26",30,0],["2017-03-27",71,0],["2017-03-28",68,0],["2017-03-29",35,0],["2017-03-30",41,0],["2017-03-31",49,0],["2017-04-01",41,0],["2017-04-02",34,0],["2017-04-03",65,13],["2017-04-04",64,0],["2017-04-05",43,39],["2017-04-06",55,15],["2017-04-07",49,0],["2017-04-08",29,0],["2017-04-09",31,0],["2017-04-10",60,0],["2017-04-11",37,0],["2017-04-12",28,3],["2017-04-13",32,3],["2017-04-14",8,0],["2017-04-15",17,0],["2017-04-16",24,0],["2017-04-17",47,0],["2017-04-18",42,0],["2017-04-19",33,0],["2017-04-20",47,0],["2017-04-21",72,81],["2017-04-22",68,0],["2017-04-23",42,0],["2017-04-24",62,0],["2017-04-25",72,0],["2017-04-26",49,10],["2017-04-27",37,0],["2017-04-28",33,0],["2017-04-29",24,0],["2017-04-30",35,0],["2017-05-01",20,0],["2017-05-02",47,0],["2017-05-03",73,6],["2017-05-04",41,10],["2017-05-05",88,73],["2017-05-06",39,0],["2017-05-07",29,0],["2017-05-08",48,0],["2017-05-09",52,0],["2017-05-10",65,0],["2017-05-11",35,6],["2017-05-12",68,0],["2017-05-13",32,0],["2017-05-14",39,0],["2017-05-15",38,0],["2017-05-16",53,17],["2017-05-17",56,0],["2017-05-18",36,0],["2017-05-19",31,9],["2017-05-20",23,0],["2017-05-21",29,0],["2017-05-22",66,0],["2017-05-23",34,0],["2017-05-24",28,0],["2017-05-25",31,0],["2017-05-26",24,0],["2017-05-27",23,0],["2017-05-28",30,16],["2017-05-29",40,0],["2017-05-30",33,0],["2017-05-31",31,0],["2017-06-01",19,0],["2017-06-02",37,0],["2017-06-03",17,0],["2017-06-04",16,0],["2017-06-05",40,0],["2017-06-06",47,27],["2017-06-07",34,0],["2017-06-08",30,1],["2017-06-09",28,0],["2017-06-10",17,0],["2017-06-11",15,0],["2017-06-12",33,10],["2017-06-13",25,0],["2017-06-14",18,0],["2017-06-15",19,0],["2017-06-16",20,0],["2017-06-17",12,0],["2017-06-18",17,0],["2017-06-19",21,0],["2017-06-20",23,0],["2017-06-21",28,0],["2017-06-22",29,0],["2017-06-23",30,0],["2017-06-24",19,0],["2017-06-25",4,0],["2017-06-26",37,0],["2017-06-27",41,0],["2017-06-28",41,20],["2017-06-29",27,0],["2017-06-30",25,30],["2017-07-01",9,0],["2017-07-02",13,0],["2017-07-03",32,0],["2017-07-04",73,10],["2017-07-05",19,0],["2017-07-06",28,0],["2017-07-07",31,0],["2017-07-08",9,0],["2017-07-09",22,0],["2017-07-10",22,0],["2017-07-11",41,0],["2017-07-12",36,0],["2017-07-13",29,1],["2017-07-14",30,0],["2017-07-15",19,0],["2017-07-16",12,0],["2017-07-17",23,0],["2017-07-18",32,0],["2017-07-19",21,0],["2017-07-20",14,0],["2017-07-21",13,0],["2017-07-22",12,0],["2017-07-23",17,0],["2017-07-24",19,0],["2017-07-25",14,0],["2017-07-26",18,0],["2017-07-27",16,0],["2017-07-28",22,0],["2017-07-29",18,0],["2017-07-30",10,0],["2017-07-31",14,0],["2017-08-01",22,1],["2017-08-02",18,0],["2017-08-03",16,0],["2017-08-04",23,11],["2017-08-05",18,0],["2017-08-06",9,0],["2017-08-07",17,0],["2017-08-08",6,0],["2017-08-09",17,0],["2017-08-10",26,10],["2017-08-11",5,0],["2017-08-12",5,0],["2017-08-13",6,0],["2017-08-14",15,0],["2017-08-15",9,0],["2017-08-16",15,0],["2017-08-17",16,0],["2017-08-18",6,0],["2017-08-19",6,0],["2017-08-20",4,0],["2017-08-21",5,0],["2017-08-22",4,0],["2017-08-23",3,0],["2017-08-24",6,0],["2017-08-25",2,0],["2017-08-26",6,0],["2017-08-27",3,0],["2017-08-28",2,0],["2017-08-29",3,0],["2017-08-31",2,0]],"bloque":[["2015-10",6],["2015-11",4],["2015-12",25],["2016-03",32],["2016-04",128],["2016-05",96],["2016-06",160],["2016-07",128],["2016-08",128],["2016-09",163],["2016-10",128],["2016-11",68],["2016-12",85],["2017-01",68],["2017-02",68],["2017-03",85]],"seg":[{"s":"Corporate","o":"INT","n":989,"r":0.0182},{"s":"Corporate","o":"PRT","n":4043,"r":0.23646},{"s":"Direct","o":"INT","n":6550,"r":0.1087},{"s":"Direct","o":"PRT","n":5656,"r":0.20827},{"s":"Groups","o":"INT","n":5813,"r":0.07277},{"s":"Groups","o":"PRT","n":13740,"r":0.84789},{"s":"Offline TA/TO","o":"INT","n":12097,"r":0.01298},{"s":"Offline TA/TO","o":"PRT","n":11729,"r":0.68898},{"s":"Online TA","o":"INT","n":44310,"r":0.34534},{"s":"Online TA","o":"PRT","n":11705,"r":0.46279}],"to":[{"c":"PRT","p":"Portugal","n":11729,"r":0.68898},{"c":"ITA","p":"Italia","n":621,"r":0.19002},{"c":"ESP","p":"España","n":901,"r":0.01221},{"c":"CHN","p":"China","n":348,"r":0.00287},{"c":"GBR","p":"Reino Unido","n":3061,"r":0.00261},{"c":"FRA","p":"Francia","n":2224,"r":0.00225},{"c":"DEU","p":"Alemania","n":2197,"r":0.00046},{"c":"IRL","p":"Irlanda","n":560,"r":0}],"estado":[{"s":"Groups","e":"Canceled","n":12001,"p":0.96492},{"s":"Groups","e":"Check-Out","n":7480,"p":0.27941},{"s":"Groups","e":"No-Show","n":72,"p":0.97222},{"s":"Offline TA/TO","e":"Canceled","n":8009,"p":0.98077},{"s":"Offline TA/TO","e":"Check-Out","n":15588,"p":0.23403},{"s":"Offline TA/TO","e":"No-Show","n":229,"p":0.9869},{"s":"Online TA","e":"Canceled","n":20138,"p":0.25777},{"s":"Online TA","e":"Check-Out","n":35296,"p":0.17815},{"s":"Online TA","e":"No-Show","n":581,"p":0.38899}],"ota":[{"c":"PRT","p":"Portugal","n":11705,"r":0.46279},{"c":"ITA","p":"Italia","n":2613,"r":0.45809},{"c":"BRA","p":"Brasil","n":1762,"r":0.45516},{"c":"CHN","p":"China","n":1536,"r":0.44076},{"c":"ESP","p":"España","n":5352,"r":0.36323},{"c":"IRL","p":"Irlanda","n":2077,"r":0.3428},{"c":"GBR","p":"Reino Unido","n":6498,"r":0.3401},{"c":"USA","p":"Estados Unidos","n":1431,"r":0.31656},{"c":"CHE","p":"Suiza","n":1327,"r":0.29917},{"c":"DEU","p":"Alemania","n":3985,"r":0.29636},{"c":"FRA","p":"Francia","n":6333,"r":0.28486},{"c":"BEL","p":"Bélgica","n":1672,"r":0.25897},{"c":"NLD","p":"Países Bajos","n":1599,"r":0.22952}],"lt":[{"o":"INT","a":"0-7","n":5209,"r":0.08101},{"o":"INT","a":"8-30","n":8554,"r":0.29448},{"o":"INT","a":"31-90","n":13457,"r":0.36115},{"o":"INT","a":"91-180","n":10930,"r":0.40814},{"o":"INT","a":"181-365","n":6136,"r":0.49218},{"o":"PRT","a":"0-7","n":2864,"r":0.11662},{"o":"PRT","a":"8-30","n":2281,"r":0.42569},{"o":"PRT","a":"31-90","n":2922,"r":0.56742},{"o":"PRT","a":"91-180","n":2258,"r":0.63109},{"o":"PRT","a":"181-365","n":1314,"r":0.73364}],"ltT":[{"a":"0-7","n":18601,"r":0.09693},{"a":"8-30","n":18647,"r":0.28144},{"a":"31-90","n":29292,"r":0.37932},{"a":"91-180","n":26304,"r":0.44868},{"a":"181-365","n":21422,"r":0.55634},{"a":">365","n":3129,"r":0.67977}],"cubo":[["City Hotel","Corporate","INT","0-7",0,258,6],["City Hotel","Corporate","INT","8-30",0,271,4],["City Hotel","Corporate","INT","31-90",0,158,8],["City Hotel","Corporate","INT","91-180",0,14,0],["City Hotel","Corporate","INT","181-365",0,7,0],["City Hotel","Corporate","PRT","0-7",0,1074,101],["City Hotel","Corporate","PRT","0-7",1,32,28],["City Hotel","Corporate","PRT","8-30",0,538,102],["City Hotel","Corporate","PRT","8-30",1,34,33],["City Hotel","Corporate","PRT","31-90",0,180,47],["City Hotel","Corporate","PRT","31-90",1,145,141],["City Hotel","Corporate","PRT","91-180",0,140,73],["City Hotel","Corporate","PRT","91-180",1,77,72],["City Hotel","Corporate","PRT","181-365",0,4,3],["City Hotel","Corporate","PRT","181-365",1,21,20],["City Hotel","Direct","INT","0-7",0,1075,56],["City Hotel","Direct","INT","0-7",1,2,0],["City Hotel","Direct","INT","8-30",0,795,119],["City Hotel","Direct","INT","31-90",0,953,141],["City Hotel","Direct","INT","91-180",0,857,124],["City Hotel","Direct","INT","181-365",0,319,64],["City Hotel","Direct","PRT","0-7",0,1121,186],["City Hotel","Direct","PRT","8-30",0,388,124],["City Hotel","Direct","PRT","8-30",1,6,6],["City Hotel","Direct","PRT","31-90",0,269,131],["City Hotel","Direct","PRT","91-180",0,137,60],["City Hotel","Direct","PRT","91-180",1,10,10],["City Hotel","Direct","PRT","181-365",0,44,25],["City Hotel","Direct","PRT",">365",0,1,1],["City Hotel","Groups","INT","0-7",0,199,1],["City Hotel","Groups","INT","0-7",1,1,0],["City Hotel","Groups","INT","8-30",0,358,1],["City Hotel","Groups","INT","8-30",1,1,0],["City Hotel","Groups","INT","31-90",0,885,10],["City Hotel","Groups","INT","31-90",1,11,10],["City Hotel","Groups","INT","91-180",0,521,1],["City Hotel","Groups","INT","91-180",1,77,77],["City Hotel","Groups","INT","181-365",0,604,0],["City Hotel","Groups","INT","181-365",1,27,26],["City Hotel","Groups","INT",">365",0,234,0],["City Hotel","Groups","PRT","0-7",0,137,44],["City Hotel","Groups","PRT","0-7",1,26,26],["City Hotel","Groups","PRT","8-30",0,434,194],["City Hotel","Groups","PRT","8-30",1,211,211],["City Hotel","Groups","PRT","31-90",0,811,387],["City Hotel","Groups","PRT","31-90",1,1235,1235],["City Hotel","Groups","PRT","91-180",0,757,344],["City Hotel","Groups","PRT","91-180",1,1700,1700],["City Hotel","Groups","PRT","181-365",0,1188,933],["City Hotel","Groups","PRT","181-365",1,2905,2905],["City Hotel","Groups","PRT",">365",0,41,38],["City Hotel","Groups","PRT",">365",1,1466,1466],["City Hotel","Offline TA/TO","INT","0-7",0,549,13],["City Hotel","Offline TA/TO","INT","8-30",0,971,4],["City Hotel","Offline TA/TO","INT","8-30",1,9,9],["City Hotel","Offline TA/TO","INT","31-90",0,1918,8],["City Hotel","Offline TA/TO","INT","91-180",0,1867,111],["City Hotel","Offline TA/TO","INT","181-365",0,1360,3],["City Hotel","Offline TA/TO","INT","181-365",1,2,1],["City Hotel","Offline TA/TO","INT",">365",0,486,0],["City Hotel","Offline TA/TO","PRT","0-7",0,462,161],["City Hotel","Offline TA/TO","PRT","0-7",1,9,9],["City Hotel","Offline TA/TO","PRT","8-30",0,478,206],["City Hotel","Offline TA/TO","PRT","8-30",1,198,198],["City Hotel","Offline TA/TO","PRT","31-90",0,1525,690],["City Hotel","Offline TA/TO","PRT","31-90",1,805,805],["City Hotel","Offline TA/TO","PRT","91-180",0,1002,524],["City Hotel","Offline TA/TO","PRT","91-180",1,1584,1584],["City Hotel","Offline TA/TO","PRT","181-365",0,862,443],["City Hotel","Offline TA/TO","PRT","181-365",1,1951,1951],["City Hotel","Offline TA/TO","PRT",">365",0,174,129],["City Hotel","Offline TA/TO","PRT",">365",1,282,282],["City Hotel","Online TA","INT","0-7",0,3510,344],["City Hotel","Online TA","INT","0-7",1,1,1],["City Hotel","Online TA","INT","8-30",0,6407,2081],["City Hotel","Online TA","INT","31-90",0,10336,3939],["City Hotel","Online TA","INT","91-180",0,8469,3544],["City Hotel","Online TA","INT","181-365",0,4465,2267],["City Hotel","Online TA","INT","181-365",1,1,0],["City Hotel","Online TA","INT",">365",0,5,4],["City Hotel","Online TA","PRT","0-7",0,1342,218],["City Hotel","Online TA","PRT","0-7",1,9,9],["City Hotel","Online TA","PRT","8-30",0,1239,560],["City Hotel","Online TA","PRT","8-30",1,1,1],["City Hotel","Online TA","PRT","31-90",0,1408,728],["City Hotel","Online TA","PRT","91-180",0,943,511],["City Hotel","Online TA","PRT","91-180",1,1,0],["City Hotel","Online TA","PRT","181-365",0,401,255],["City Hotel","Online TA","PRT","181-365",1,13,13],["City Hotel","Online TA","PRT",">365",0,2,2],["City Hotel","Otros","INT","0-7",0,105,6],["City Hotel","Otros","INT","8-30",0,29,4],["City Hotel","Otros","INT","31-90",0,2,0],["City Hotel","Otros","INT","91-180",0,1,0],["City Hotel","Otros","INT","181-365",0,1,0],["City Hotel","Otros","INT",">365",0,1,0],["City Hotel","Otros","PRT","0-7",0,98,34],["City Hotel","Otros","PRT","8-30",0,21,11],["City Hotel","Otros","PRT","31-90",0,8,1],["City Hotel","Otros","PRT","181-365",0,1,0],["Resort Hotel","Corporate","INT","0-7",0,51,0],["Resort Hotel","Corporate","INT","8-30",0,84,0],["Resort Hotel","Corporate","INT","8-30",1,1,0],["Resort Hotel","Corporate","INT","31-90",0,109,0],["Resort Hotel","Corporate","INT","91-180",0,23,0],["Resort Hotel","Corporate","INT","181-365",0,13,0],["Resort Hotel","Corporate","PRT","0-7",0,1109,86],["Resort Hotel","Corporate","PRT","0-7",1,11,5],["Resort Hotel","Corporate","PRT","8-30",0,380,80],["Resort Hotel","Corporate","PRT","8-30",1,13,13],["Resort Hotel","Corporate","PRT","31-90",0,274,147],["Resort Hotel","Corporate","PRT","91-180",0,9,5],["Resort Hotel","Corporate","PRT","181-365",0,2,0],["Resort Hotel","Direct","INT","0-7",0,945,7],["Resort Hotel","Direct","INT","8-30",0,425,37],["Resort Hotel","Direct","INT","31-90",0,557,71],["Resort Hotel","Direct","INT","91-180",0,365,45],["Resort Hotel","Direct","INT","181-365",0,256,48],["Resort Hotel","Direct","INT",">365",0,1,0],["Resort Hotel","Direct","PRT","0-7",0,1836,156],["Resort Hotel","Direct","PRT","8-30",0,638,151],["Resort Hotel","Direct","PRT","8-30",1,1,0],["Resort Hotel","Direct","PRT","31-90",0,564,142],["Resort Hotel","Direct","PRT","91-180",0,428,112],["Resort Hotel","Direct","PRT","181-365",0,211,72],["Resort Hotel","Direct","PRT",">365",0,2,2],["Resort Hotel","Groups","INT","0-7",0,156,1],["Resort Hotel","Groups","INT","0-7",1,2,0],["Resort Hotel","Groups","INT","8-30",0,267,2],["Resort Hotel","Groups","INT","8-30",1,7,0],["Resort Hotel","Groups","INT","31-90",0,326,0],["Resort Hotel","Groups","INT","31-90",1,28,28],["Resort Hotel","Groups","INT","91-180",0,460,3],["Resort Hotel","Groups","INT","91-180",1,70,36],["Resort Hotel","Groups","INT","181-365",0,1265,77],["Resort Hotel","Groups","INT","181-365",1,153,150],["Resort Hotel","Groups","INT",">365",0,161,0],["Resort Hotel","Groups","PRT","0-7",0,107,32],["Resort Hotel","Groups","PRT","0-7",1,10,8],["Resort Hotel","Groups","PRT","8-30",0,230,120],["Resort Hotel","Groups","PRT","8-30",1,11,5],["Resort Hotel","Groups","PRT","31-90",0,418,224],["Resort Hotel","Groups","PRT","31-90",1,168,168],["Resort Hotel","Groups","PRT","91-180",0,372,189],["Resort Hotel","Groups","PRT","91-180",1,541,537],["Resort Hotel","Groups","PRT","181-365",0,371,296],["Resort Hotel","Groups","PRT","181-365",1,405,405],["Resort Hotel","Groups","PRT",">365",0,79,66],["Resort Hotel","Groups","PRT",">365",1,117,117],["Resort Hotel","Offline TA/TO","INT","0-7",0,311,1],["Resort Hotel","Offline TA/TO","INT","8-30",0,591,4],["Resort Hotel","Offline TA/TO","INT","31-90",0,1088,0],["Resort Hotel","Offline TA/TO","INT","91-180",0,1541,0],["Resort Hotel","Offline TA/TO","INT","181-365",0,1349,2],["Resort Hotel","Offline TA/TO","INT","181-365",1,2,1],["Resort Hotel","Offline TA/TO","INT",">365",0,53,0],["Resort Hotel","Offline TA/TO","PRT","0-7",0,502,40],["Resort Hotel","Offline TA/TO","PRT","8-30",0,339,107],["Resort Hotel","Offline TA/TO","PRT","31-90",0,415,172],["Resort Hotel","Offline TA/TO","PRT","31-90",1,13,13],["Resort Hotel","Offline TA/TO","PRT","91-180",0,502,275],["Resort Hotel","Offline TA/TO","PRT","91-180",1,17,16],["Resort Hotel","Offline TA/TO","PRT","181-365",0,475,345],["Resort Hotel","Offline TA/TO","PRT","181-365",1,119,119],["Resort Hotel","Offline TA/TO","PRT",">365",0,15,12],["Resort Hotel","Online TA","INT","0-7",0,1700,79],["Resort Hotel","Online TA","INT","0-7",1,1,0],["Resort Hotel","Online TA","INT","8-30",0,2150,441],["Resort Hotel","Online TA","INT","31-90",0,3122,922],["Resort Hotel","Online TA","INT","91-180",0,2464,920],["Resort Hotel","Online TA","INT","181-365",0,1675,757],["Resort Hotel","Online TA","INT","181-365",1,1,1],["Resort Hotel","Online TA","INT",">365",0,3,2],["Resort Hotel","Online TA","PRT","0-7",0,1522,116],["Resort Hotel","Online TA","PRT","0-7",1,17,17],["Resort Hotel","Online TA","PRT","8-30",0,1042,411],["Resort Hotel","Online TA","PRT","8-30",1,1,1],["Resort Hotel","Online TA","PRT","31-90",0,1516,932],["Resort Hotel","Online TA","PRT","91-180",0,1319,918],["Resort Hotel","Online TA","PRT","91-180",1,10,10],["Resort Hotel","Online TA","PRT","181-365",0,913,709],["Resort Hotel","Online TA","PRT",">365",0,6,6],["Resort Hotel","Otros","INT","0-7",0,2,0],["Resort Hotel","Otros","INT","31-90",0,4,0],["Resort Hotel","Otros","PRT","0-7",0,9,0],["Resort Hotel","Otros","PRT","8-30",0,9,0],["Resort Hotel","Otros","PRT","31-90",0,4,2],["Resort Hotel","Otros","PRT","91-180",0,1,0]]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const D = JSON.parse(document.getElementById('datos').textContent);
+const LOC = d3.formatLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['', ' €']});
+const fN = LOC.format(',d'), f1 = LOC.format('.1f'), f0 = LOC.format('.0f');
+const pct = v => (v > 0 && v < 0.001 ? LOC.format('.2f')(v * 100) : f1(v * 100)) + ' %';
+const pct0 = v => f0(v * 100) + ' %';
+const SEG = {'Online TA': 'Agencias online', 'Offline TA/TO': 'Turoperadores y agencias offline', 'Groups': 'Grupos', 'Direct': 'Directa', 'Corporate': 'Empresas', 'Otros': 'Otros'};
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const CATS = ['0-7', '8-30', '31-90', '91-180', '181-365', '>365'];
+const CATS_N = {'0-7': '≤7', '8-30': '≤30', '31-90': '≤90', '91-180': '≤180', '181-365': '≤365', '>365': '>365'};
+const CATL = {'0-7': '0–7 días', '8-30': '8–30', '31-90': '31–90', '91-180': '91–180', '181-365': '181–365', '>365': '>365'};
+const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+/* Tooltip: los valores van primero; todo el texto entra con textContent */
+const tip = document.getElementById('tip');
+function place(x, y) { const w = tip.offsetWidth, h = tip.offsetHeight; let l = x + 14, t = y + 14; if (l + w > innerWidth - 8) l = x - w - 14; if (t + h > innerHeight - 8) t = y - h - 14; tip.style.left = Math.max(8, l) + 'px'; tip.style.top = Math.max(8, t) + 'px'; }
+function show(x, y, title, rows) { tip.replaceChildren(); if (title) tip.append(mk('div', 'tt', title)); for (const [v, l, c] of rows) { const r = mk('div', 'tr'); if (c) r.append(mk('i', 'k ' + c)); r.append(mk('b', null, v), mk('span', null, l)); tip.append(r); } tip.hidden = false; place(x, y); }
+function hide() { tip.hidden = true; }
+function hover(node, fn) {
+  node.addEventListener('pointermove', e => { const [t, r] = fn(); show(e.clientX, e.clientY, t, r); });
+  node.addEventListener('pointerleave', hide);
+  node.addEventListener('focus', () => { const b = node.getBoundingClientRect(); const [t, r] = fn(); show(b.left + b.width / 2, b.top, t, r); });
+  node.addEventListener('blur', hide);
+}
+function table(id, heads, rows) {
+  const t = mk('table'), hr = t.createTHead().insertRow();
+  heads.forEach((h, i) => hr.append(mk('th', i ? 'num' : null, h)));
+  const tb = t.createTBody();
+  rows.forEach(r => { const tr = tb.insertRow(); r.forEach((v, i) => { const c = tr.insertCell(); c.textContent = v; if (i) c.className = 'num'; }); });
+  document.getElementById(id).replaceChildren(t);
+}
+
+/* Agregados a partir del cubo exportado por R */
+const CUBO = D.cubo.map(([h, s, o, a, nr, n, c]) => ({h, s, o, a, nr, n, c}));
+function agg(f) { const o = {PRT: {n: 0, c: 0}, INT: {n: 0, c: 0}}; for (const d of CUBO) if (f(d)) { o[d.o].n += d.n; o[d.o].c += d.c; } return o; }
+const rate = g => g.n ? g.c / g.n : NaN;
+
+/* Dumbbells en HTML: posición = tasa; la banda es la brecha */
+function dumbbells(id, rows, head) {
+  const box = document.getElementById(id); box.replaceChildren();
+  if (head) { box.append(mk('div', 'db-h', head[0]), mk('div', 'db-h', ''), mk('div', 'db-h r', head[1])); }
+  for (const r of rows) {
+    const lab = mk('div', 'db-lab', r.lab); if (r.sub) lab.append(mk('small', null, r.sub));
+    const tr = mk('div', 'db-track'); tr.tabIndex = 0;
+    const lo = Math.min(r.p, r.i), hi = Math.max(r.p, r.i);
+    const band = mk('div', 'db-band'); band.style.left = lo * 100 + '%'; band.style.width = (hi - lo) * 100 + '%';
+    const di = mk('div', 'db-dot int'), dp = mk('div', 'db-dot prt'); di.style.left = r.i * 100 + '%'; dp.style.left = r.p * 100 + '%';
+    const vi = mk('div', 'db-val dn', pct(r.i)), vp = mk('div', 'db-val up', pct(r.p));
+    vi.style.left = `clamp(28px, ${r.i * 100}%, calc(100% - 28px))`; vp.style.left = `clamp(28px, ${r.p * 100}%, calc(100% - 28px))`;
+    tr.append(band, di, dp, vi, vp);
+    const gap = mk('div', 'db-gap', f0((r.p - r.i) * 100)); gap.append(mk('small', null, 'puntos'));
+    hover(tr, () => [r.lab, [[pct(r.p), 'Portugal (' + fN(r.nP) + ' reservas)', 'prt'], [pct(r.i), 'Internacional (' + fN(r.nI) + ' reservas)', 'int'], [f1((r.p - r.i) * 100), 'puntos de diferencia']]]);
+    box.append(lab, tr, gap);
+  }
+  const ax = mk('div', 'db-axis'); [0, .25, .5, .75, 1].forEach(t => { const s = mk('span', null, pct0(t)); s.style.left = t * 100 + '%'; ax.append(s); });
+  box.append(ax);
+}
+
+/* Barras horizontales en HTML (valor en su propia columna) */
+function hbars(id, rows, max, ref) {
+  const box = document.getElementById(id); box.replaceChildren();
+  rows.forEach((r, k) => {
+    const lab = mk('div', 'hb-lab', r.lab), tr = mk('div', 'hb-track'); tr.tabIndex = 0;
+    const bar = mk('div', 'hb-bar ' + r.cls); bar.style.width = Math.max(0.4, r.v / max * 100) + '%'; tr.append(bar);
+    if (ref) { const l = mk('div', 'hb-ref'); l.style.left = ref.v / max * 100 + '%'; tr.append(l); if (k === 0) { const t = mk('span', 'hb-reflab', ref.lab); t.style.position = 'absolute'; t.style.left = ref.v / max * 100 + '%'; t.style.top = '-18px'; tr.append(t); } }
+    hover(tr, () => [r.lab, [[pct(r.v), r.what || 'tasa de cancelación', r.cls], [fN(r.n), 'reservas']]]);
+    box.append(lab, tr, mk('div', 'hb-val', pct(r.v)));
+  });
+}
+
+/* Gráfico de líneas por tramos de antelación (D3), con cruceta */
+function lines(id, getSeries, ymax, minN) {
+  const holder = document.getElementById(id);
+  const draw = () => {
+    const series = getSeries();
+    holder.replaceChildren();
+    const W = holder.clientWidth, H = holder.clientHeight, narrow = W < 520;
+    const cats = CATS.filter(c => series.some(s => s.pts.some(p => p.a === c && p.n >= minN)));
+    const m = {t: 14, r: narrow ? 64 : 150, b: 34, l: 46};
+    const x = d3.scalePoint().domain(cats).range([m.l, W - m.r]).padding(0.15);
+    const y = d3.scaleLinear().domain([0, ymax]).range([H - m.b, m.t]);
+    const svg = d3.select(holder).append('svg');
+    const yt = y.ticks(4);
+    svg.append('g').selectAll('line').data(yt).join('line').attr('class', d => d ? 'grid' : 'base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(pct0);
+    svg.append('g').selectAll('text').data(cats).join('text').attr('x', x).attr('y', H - m.b + 22).attr('text-anchor', 'middle').text(c => narrow ? CATS_N[c] : CATL[c]);
+    const xh = svg.append('line').attr('class', 'xh').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    const ends = [];
+    for (const s of series) {
+      const pts = cats.map(c => s.pts.find(p => p.a === c) || {a: c, n: 0, r: NaN});
+      const line = d3.line().defined(p => p.n >= minN).x(p => x(p.a)).y(p => y(p.r));
+      svg.append('path').attr('class', 'ln ' + s.key).attr('d', line(pts));
+      svg.append('g').selectAll('circle').data(pts.filter(p => p.n >= minN)).join('circle').attr('class', 'pt ' + s.key).attr('cx', p => x(p.a)).attr('cy', p => y(p.r)).attr('r', 5);
+      const last = pts.filter(p => p.n >= minN).pop(); if (last) ends.push({s, p: last});
+    }
+    if (ends.length === 2 && Math.abs(y(ends[0].p.r) - y(ends[1].p.r)) < 18) ends.length = 0;
+    for (const e of ends) svg.append('text').attr('class', 'end').attr('x', x(e.p.a) + 12).attr('y', y(e.p.r)).attr('dy', '0.32em').text((narrow ? '' : e.s.name + ' ') + pct(e.p.r));
+    svg.append('rect').attr('class', 'hit').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', Math.max(0, H - m.t - m.b))
+      .on('pointermove', ev => {
+        const [px] = d3.pointer(ev); const c = cats.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a, cats[0]);
+        xh.style('display', null).attr('x1', x(c)).attr('x2', x(c));
+        show(ev.clientX, ev.clientY, CATL[c] + (c === '0-7' ? '' : ' días') + ' de antelación', series.map(s => { const p = s.pts.find(q => q.a === c); return p && p.n >= minN ? [pct(p.r), s.name + ' (' + fN(p.n) + ' reservas)', s.key] : ['—', s.name + ': pocas reservas', s.key]; }));
+      })
+      .on('pointerleave', () => { xh.style('display', 'none'); hide(); });
+  };
+  draw(); const ro = new ResizeObserver(() => draw()); ro.observe(holder);
+  return draw;
+}
+
+/* 1. Gráfico principal: la brecha que se encoge */
+const A0 = agg(() => true), A1 = agg(d => !d.nr), A2 = agg(d => !d.nr && d.s === 'Online TA');
+const heroRows = [
+  {lab: 'Todas las reservas', sub: fN(A0.PRT.n + A0.INT.n) + ' con país conocido', a: A0},
+  {lab: 'Sin las reservas «Non Refund»', sub: fN(A1.PRT.n + A1.INT.n) + ' reservas', a: A1},
+  {lab: 'Solo agencias online, sin «Non Refund»', sub: fN(A2.PRT.n + A2.INT.n) + ' reservas; el cliente escribe su país', a: A2}
+].map(r => ({...r, p: rate(r.a.PRT), i: rate(r.a.INT), nP: r.a.PRT.n, nI: r.a.INT.n}));
+dumbbells('hero', heroRows, ['Reservas comparadas', 'Diferencia']);
+table('tv-hero', ['Comparación', 'Portugal', 'Internacional', 'Diferencia (puntos)', 'Reservas'], heroRows.map(r => [r.lab, pct(r.p), pct(r.i), f1((r.p - r.i) * 100), fN(r.nP + r.nI)]));
+
+/* 2. Primera pista: composición por depósito y perfil de las «Non Refund» */
+{
+  const box = document.getElementById('segbars');
+  box.append(mk('div', 'seg-h', ''), mk('div', 'seg-h', 'Reservas según el tipo de depósito'), mk('div', 'seg-h r', 'No reemb.'));
+  const parts = [['Non Refund', 'nr', 'No reembolsable'], ['No Deposit', 'neu', 'Sin depósito'], ['Refundable', 'neu2', 'Reembolsable']];
+  for (const [o, name] of [['PRT', 'Portugal'], ['INT', 'Internacional']]) {
+    const rs = D.dep.filter(d => d.o === o), bar = mk('div', 'seg-bar');
+    for (const [k, c, es] of parts) {
+      const d = rs.find(z => z.d === k); if (!d) continue;
+      const s = mk('div', 'seg-part ' + c); s.dataset.l = d.p >= 0.15 ? pct(d.p) : ''; s.style.flexGrow = d.p; s.tabIndex = 0;
+      hover(s, () => [name, [[pct(d.p), es + ' (' + fN(d.n) + ' reservas)', c === 'neu2' ? 'neu' : c]]]); bar.append(s);
+    }
+    box.append(mk('div', 'seg-lab', name), bar, mk('div', 'seg-val', pct(rs.find(z => z.d === 'Non Refund').p)));
+  }
+  const fit = () => box.querySelectorAll('.seg-part').forEach(s => { s.textContent = s.dataset.l; s.classList.toggle('lab', !!s.dataset.l); if (s.dataset.l && s.scrollWidth > s.clientWidth) { s.textContent = ''; s.classList.remove('lab'); } });
+  fit(); const roSeg = new ResizeObserver(() => fit()); roSeg.observe(box);
+  const P = D.perfil.NR, R = D.perfil.Resto, f3 = LOC.format('.3f'), f2 = LOC.format('.2f');
+  const items = [
+    [pct(P.cancelacion), 'se cancela', 'frente al ' + pct(R.cancelacion) + ' del resto'],
+    [pct0(P.pct_city_hotel), 'en el hotel urbano', pct0(R.pct_city_hotel) + ' en el resto'],
+    [pct0(P.pct_grupos_o_TO), 'de grupos o turoperadores', pct0(R.pct_grupos_o_TO) + ' en el resto'],
+    [P.antelacion_mediana + ' días', 'de antelación mediana', R.antelacion_mediana + ' días el resto'],
+    [pct0(P.pct_filas_identicas), 'son filas idénticas a otra', pct0(R.pct_filas_identicas) + ' en el resto'],
+    [f3(P.peticiones_medias), 'peticiones especiales por reserva', f2(R.peticiones_medias) + ' el resto']
+  ];
+  const fi = document.getElementById('ficha');
+  for (const [b, s, sm] of items) { const d = mk('div'); d.append(mk('b', null, b), mk('span', null, s), mk('small', null, sm)); fi.append(d); }
+  const DEP = {'No Deposit': 'sin depósito', 'Non Refund': '«Non Refund»', 'Refundable': 'reembolsable'};
+  table('tv-dep', ['Origen y depósito', 'Reservas', '% del origen'], D.dep.map(d => [(d.o === 'PRT' ? 'Portugal' : 'Internacional') + ', ' + DEP[d.d], fN(d.n), pct(d.p)]));
+}
+
+/* 3. Cancelaciones por día (D3) y el bloque del 21/10/2015 */
+{
+  const parse = d3.utcParse('%Y-%m-%d'), fday = d => d.getUTCDate() + ' ' + MES[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  const days = D.dias.map(([d, o, n]) => ({d: parse(d), o, n, t: o + n}));
+  const holder = document.getElementById('tl');
+  const draw = () => {
+    holder.replaceChildren();
+    const W = holder.clientWidth, H = holder.clientHeight, narrow = W < 600;
+    const m = {t: 18, r: 8, b: 30, l: 46};
+    const x = d3.scaleUtc().domain([days[0].d, d3.utcDay.offset(days[days.length - 1].d, 1)]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, 1400]).range([H - m.b, m.t]);
+    const svg = d3.select(holder).append('svg'), bw = Math.max(1, x(d3.utcDay.offset(days[0].d, 1)) - x(days[0].d));
+    const yt = [0, 500, 1000];
+    svg.append('g').selectAll('line').data(yt).join('line').attr('class', d => d ? 'grid' : 'base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(fN);
+    svg.append('g').selectAll('rect').data(days).join('rect').attr('class', 'b-neu').attr('x', d => x(d.d)).attr('width', bw).attr('y', d => y(d.o)).attr('height', d => y(0) - y(d.o));
+    svg.append('g').selectAll('rect').data(days.filter(d => d.n)).join('rect').attr('class', 'b-nr').attr('x', d => x(d.d)).attr('width', bw).attr('y', d => y(d.t)).attr('height', d => y(d.o) - y(d.t));
+    const xt = x.ticks(d3.utcMonth.every(narrow ? 12 : 6)).filter(t => t.getUTCMonth() % 6 === 0);
+    svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', H - m.b + 20).attr('text-anchor', 'middle').text(t => (narrow ? '' : MES[t.getUTCMonth()] + ' ') + t.getUTCFullYear());
+    const pk = days.find(d => +d.d === +parse('2015-10-21'));
+    if (pk) {
+      const px = x(pk.d) + bw / 2, py = y(pk.t), lx = px + (narrow ? 14 : 22);
+      svg.append('line').attr('class', 'lead').attr('x1', px + 3).attr('x2', lx - 4).attr('y1', py + 2).attr('y2', py + 2);
+      const at = svg.append('text').attr('class', 'ann').attr('x', lx).attr('y', py + 2).attr('dy', '0.32em').text('21 oct 2015: 1.372 cancelaciones en un día, 1.335 del mismo agente');
+      if (lx + at.node().getComputedTextLength() > W - m.r) at.text('21 oct 2015: 1.372 en un día');
+    }
+    const xh = svg.append('line').attr('class', 'xh').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    const bis = d3.bisector(d => d.d).center;
+    svg.append('rect').attr('class', 'hit').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', Math.max(0, H - m.t - m.b))
+      .on('pointermove', ev => { const [px] = d3.pointer(ev), d = days[bis(days, x.invert(px))]; xh.style('display', null).attr('x1', x(d.d) + bw / 2).attr('x2', x(d.d) + bw / 2); show(ev.clientX, ev.clientY, fday(d.d), [[fN(d.t), 'cancelaciones'], [fN(d.n), '«Non Refund»', 'nr'], [fN(d.o), 'resto', 'neu']]); })
+      .on('pointerleave', () => { xh.style('display', 'none'); hide(); });
+  };
+  draw(); const roTl = new ResizeObserver(() => draw()); roTl.observe(holder);
+  const top10 = [...days].sort((a, b) => b.t - a.t).slice(0, 10);
+  table('tv-tl', ['Día de cancelación', 'Cancelaciones', '«Non Refund»', 'Resto'], top10.map(d => [fday(d.d), fN(d.t), fN(d.n), fN(d.o)]));
+
+  const B = new Map(D.bloque), months = d3.utcMonths(parse('2015-10-01'), parse('2017-04-01'));
+  const bdata = months.map(mo => ({mo, k: mo.getUTCFullYear() + '-' + String(mo.getUTCMonth() + 1).padStart(2, '0')})).map(o => ({...o, n: B.get(o.k) || 0}));
+  const mh = document.getElementById('mini');
+  const drawMini = () => {
+    mh.replaceChildren();
+    const W = mh.clientWidth, H = mh.clientHeight, m = {t: 18, r: 4, b: 28, l: 34};
+    const x = d3.scaleBand().domain(bdata.map(d => d.k)).range([m.l, W - m.r]).padding(0.25), y = d3.scaleLinear().domain([0, 180]).range([H - m.b, m.t]);
+    const svg = d3.select(mh).append('svg'), bwid = Math.min(24, x.bandwidth());
+    svg.append('g').selectAll('line').data([0, 80, 160]).join('line').attr('class', d => d ? 'grid' : 'base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data([0, 80, 160]).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(fN);
+    const r = 4, col = d => { const x0 = x(d.k) + (x.bandwidth() - bwid) / 2, y0 = y(d.n), h = y(0) - y0, rr = Math.min(r, h, bwid / 2); return h <= 0 ? '' : `M${x0},${y(0)}V${y0 + rr}Q${x0},${y0} ${x0 + rr},${y0}H${x0 + bwid - rr}Q${x0 + bwid},${y0} ${x0 + bwid},${y0 + rr}V${y(0)}Z`; };
+    svg.append('g').selectAll('path').data(bdata).join('path').attr('class', 'b-nr').attr('d', col);
+    svg.append('g').selectAll('text').data(bdata.filter((d, i) => i % 3 === 0)).join('text').attr('x', d => x(d.k) + x.bandwidth() / 2).attr('y', H - m.b + 18).attr('text-anchor', 'middle').text(d => MES[d.mo.getUTCMonth()] + ' ' + String(d.mo.getUTCFullYear()).slice(2));
+    svg.append('g').selectAll('rect').data(bdata).join('rect').attr('class', 'hit').attr('x', d => x(d.k)).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.t - m.b)
+      .on('pointermove', (ev, d) => show(ev.clientX, ev.clientY, MES[d.mo.getUTCMonth()] + ' ' + d.mo.getUTCFullYear(), [[fN(d.n), 'llegadas previstas canceladas', 'nr']])).on('pointerleave', hide);
+  };
+  drawMini(); const roMini = new ResizeObserver(() => drawMini()); roMini.observe(mh);
+  table('tv-mini', ['Mes de llegada previsto', 'Reservas canceladas el 21/10/2015'], bdata.map(d => [MES[d.mo.getUTCMonth()] + ' ' + d.mo.getUTCFullYear(), fN(d.n)]));
+}
+
+/* 4. Segunda pista: brecha por canal y tabla de turoperadores por país */
+{
+  const segs = ['Online TA', 'Direct', 'Corporate', 'Offline TA/TO', 'Groups'].map(s => {
+    const p = D.seg.find(d => d.s === s && d.o === 'PRT'), i = D.seg.find(d => d.s === s && d.o === 'INT');
+    return {lab: SEG[s], sub: fN(p.n + i.n) + ' reservas', p: p.r, i: i.r, nP: p.n, nI: i.n};
+  }).sort((a, b) => (a.p - a.i) - (b.p - b.i));
+  dumbbells('segdb', segs, ['Canal de venta', 'Diferencia']);
+  table('tv-seg', ['Canal', 'Portugal', 'Internacional', 'Diferencia (puntos)', 'Reservas'], segs.map(r => [r.lab, pct(r.p), pct(r.i), f1((r.p - r.i) * 100), fN(r.nP + r.nI)]));
+  table('tabto', ['País', 'Reservas', 'Canceladas', 'Tasa'], D.to.map(d => [d.p, fN(d.n), fN(Math.round(d.n * d.r)), pct(d.r)]));
+}
+
+/* 5. La prueba del check-in: % registradas como Portugal según el desenlace */
+{
+  const ST = [['Check-Out', 'Hizo el check-in'], ['Canceled', 'Cancelada'], ['No-Show', 'No se presentó']];
+  const sm = document.getElementById('sm'), rowsTv = [];
+  for (const s of ['Offline TA/TO', 'Groups', 'Online TA']) {
+    const panel = mk('div'); panel.append(mk('h3', null, SEG[s]));
+    const hb = mk('div', 'hb'); hb.id = 'sm-' + s.replace(/\W/g, ''); panel.append(hb); sm.append(panel);
+    const rows = ST.map(([e, l]) => { const d = D.estado.find(z => z.s === s && z.e === e); rowsTv.push([SEG[s] + ' · ' + l, fN(d.n), pct(d.p)]); return {lab: l, v: d.p, n: d.n, cls: 'prt', what: 'registradas como Portugal'}; });
+    hbars(hb.id, rows, 1);
+  }
+  table('tv-sm', ['Canal y desenlace', 'Reservas', '% registradas como Portugal'], rowsTv);
+}
+
+/* 6. Agencias online por país */
+{
+  const intl = D.seg.find(d => d.s === 'Online TA' && d.o === 'INT');
+  const rows = [...D.ota].sort((a, b) => b.r - a.r).map(d => ({lab: d.p, v: d.r, n: d.n, cls: d.c === 'PRT' ? 'prt' : 'int'}));
+  hbars('ota', rows, 0.6, {v: intl.r, lab: 'Media internacional ' + pct(intl.r)});
+  document.getElementById('ota').style.marginTop = '22px';
+  table('tv-ota', ['País', 'Reservas', 'Tasa de cancelación'], rows.map(r => [r.lab, fN(r.n), pct(r.v)]));
+}
+
+/* 7. Antelación (agencias online, sin depósito) */
+{
+  const ser = [['PRT', 'prt', 'Portugal'], ['INT', 'int', 'Internacional']].map(([o, key, name]) => ({key, name, pts: D.lt.filter(d => d.o === o).map(d => ({a: d.a, n: d.n, r: d.r}))}));
+  lines('lc', () => ser, 0.8, 100);
+  table('tv-lc', ['Antelación', 'Portugal', 'Reservas PT', 'Internacional', 'Reservas int.'], CATS.slice(0, 5).map(c => { const p = ser[0].pts.find(d => d.a === c), i = ser[1].pts.find(d => d.a === c); return [CATL[c], pct(p.r), fN(p.n), pct(i.r), fN(i.n)]; }));
+}
+
+/* 8. Explorador: una fila de filtros que gobierna todo lo que hay debajo */
+{
+  const st = {hotel: 'all', canal: 'all', sinnr: false};
+  const pick = d => (st.hotel === 'all' || d.h === st.hotel) && (st.canal === 'all' || d.s === st.canal) && (!st.sinnr || !d.nr);
+  const series = () => [['PRT', 'prt', 'Portugal'], ['INT', 'int', 'Internacional']].map(([o, key, name]) => ({key, name, pts: CATS.map(a => { const g = {n: 0, c: 0}; for (const d of CUBO) if (pick(d) && d.o === o && d.a === a) { g.n += d.n; g.c += d.c; } return {a, n: g.n, r: g.n ? g.c / g.n : NaN}; })}));
+  const xb = document.getElementById('xbars'), xr = [{lab: 'Portugal', cls: 'prt', v: 0, n: 0}, {lab: 'Internacional', cls: 'int', v: 0, n: 0}];
+  const xe = xr.map(r => { const tr = mk('div', 'hb-track'), bar = mk('div', 'hb-bar ' + r.cls), val = mk('div', 'hb-val'); tr.tabIndex = 0; tr.append(bar); hover(tr, () => [r.lab, [[r.n ? pct(r.v) : '—', 'tasa de cancelación', r.cls], [fN(r.n), 'reservas']]]); xb.append(mk('div', 'hb-lab', r.lab), tr, val); return {bar, val}; });
+  let cur = series();
+  const redraw = lines('xlc', () => cur, 1, 50);
+  const update = () => {
+    const g = agg(pick), p = rate(g.PRT), i = rate(g.INT), out = document.getElementById('xout'); out.replaceChildren();
+    if (!g.PRT.n || !g.INT.n) { out.textContent = 'No hay reservas de ambos orígenes en esta selección.'; }
+    else {
+      out.append('En esta selección hay ', mk('b', null, fN(g.PRT.n + g.INT.n) + ' reservas'), '. Las registradas como Portugal se cancelan un ', mk('b', null, pct(p)), ' y las internacionales un ', mk('b', null, pct(i)), ': ', mk('b', null, f1(Math.abs(p - i) * 100) + ' puntos'), ' de diferencia' + (p < i ? ', esta vez a favor de Portugal.' : '.'));
+      if (Math.min(g.PRT.n, g.INT.n) < 300) out.append(' Hay pocas reservas de algún origen: interprétalo con cautela.');
+    }
+    [[g.PRT, p], [g.INT, i]].forEach(([gg, v], k) => { xr[k].v = v || 0; xr[k].n = gg.n; xe[k].bar.style.width = Math.max(0.4, (v || 0) * 100) + '%'; xe[k].val.textContent = gg.n ? pct(v) : '—'; });
+    cur = series(); redraw();
+    table('tv-x', ['Días', 'Portugal', 'Reservas', 'Internac.', 'Reservas'], CATS.map(a => { const P = cur[0].pts.find(d => d.a === a), I = cur[1].pts.find(d => d.a === a); return [CATL[a], P.n ? pct(P.r) : '—', fN(P.n), I.n ? pct(I.r) : '—', fN(I.n)]; }));
+  };
+  document.querySelectorAll('input[name=hotel]').forEach(r => r.addEventListener('change', () => { st.hotel = r.value; update(); }));
+  document.getElementById('canal').addEventListener('change', e => { st.canal = e.target.value; update(); });
+  document.getElementById('sinnr').addEventListener('change', e => { st.sinnr = e.target.checked; update(); });
+  update();
+}
+}
+</script>
+</body>
+</html>
