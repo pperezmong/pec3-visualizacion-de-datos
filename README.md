@@ -2,7 +2,7 @@
 
 Visualización tipo storytelling sobre las cancelaciones de reservas en dos hoteles de Portugal, realizada para la PEC 3 de la asignatura de Visualización de Datos del Máster Universitario en Ciencia de Datos de la UOC.
 
-Ver la visualización: https://pperezmong.github.io/efecto-portugal/
+Ver la visualización: https://pperezmong.github.io/pec3-visualizacion-de-datos/
 
 ## Qué muestra
 
