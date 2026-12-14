@@ -33,7 +33,7 @@ section{border-top:1px solid var(--rule);padding-block:clamp(32px,5vw,60px)}.col
 .dek{font-size:clamp(17.5px,1.7vw,20px);line-height:1.5;max-width:62ch;margin:0}.ctx{color:var(--ink2);font-size:15px;margin:0;padding-left:16px;border-left:1px solid var(--rule)}</style>
 <h1>Los clientes portugueses no cancelan tanto como parece</h1>
 <p class="sub">La diferencia con los extranjeros es, en su mayor parte, una ilusión creada por cómo se registran los datos.</p>
-<div class="hdr"><p class="dek">En dos hoteles portugueses, las reservas registradas como nacionales se cancelan 2,4 veces más que las internacionales. Al comparar reservas equivalentes, la diferencia se reduce a un tercio: detrás hay reservas de grupo que se cancelan en bloque y un país que, a menudo, solo se confirma en recepción.</p>
+<div class="hdr"><p class="dek">En dos hoteles portugueses, las reservas registradas como nacionales se cancelan 2,4 veces más que las internacionales. Al comparar reservas equivalentes, la diferencia se reduce a menos de la mitad: detrás hay reservas de grupo que se cancelan en bloque y un país que, a menudo, solo se confirma en recepción.</p>
 <p class="ctx">Por Paula Pérez Monge.<br>117.395 reservas con llegada entre julio de 2015 y agosto de 2017 en un hotel urbano de Lisboa y un resort del Algarve; el 37,5&nbsp;% se canceló. Datos de Antonio, Almeida y Nunes (2019), limpiados con el notebook de la PEC.</p></div>
 </header>
 
@@ -134,11 +134,11 @@ svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg 
 <div class="cols">
 <div>
 <h2>La prueba del check-in: quien no pasa por recepción suele quedar registrado como portugués</h2>
-<p>Los autores del conjunto de datos advierten de que es habitual que el hotel no conozca la nacionalidad correcta del cliente hasta el check-in, y señalan el país entre las variables cuya distribución difiere entre reservas canceladas y no canceladas (Antonio, Almeida y Nunes, 2019, apartado 2). Las reservas «No-Show» permiten comprobarlo: no se cancelaron, pero tampoco pasaron por recepción.</p>
+<p>Los autores del conjunto de datos advierten de que es habitual que el hotel no conozca la nacionalidad correcta del cliente hasta el check-in, y señalan el país entre las variables cuya distribución difiere entre reservas canceladas y no canceladas (Antonio, Almeida y Nunes, 2019, apartado 2). Las reservas «No-Show» permiten comprobarlo: el cliente no las anuló, pero tampoco pasó por recepción (los datos las cuentan como canceladas).</p>
 </div>
 <div>
 <p>En turoperadores, el 98,7&nbsp;% de los no-show figura como Portugal, igual que el 98,1&nbsp;% de las canceladas, frente al 23,4&nbsp;% de las reservas que sí hicieron el check-in. En grupos ocurre lo mismo.</p>
-<p>El país depende, por tanto, del desenlace de la reserva: la variable lleva dentro la respuesta. En las agencias online, donde el cliente escribe su país al reservar, el efecto es mucho menor.</p>
+<p>El país depende, por tanto, del desenlace de la reserva: la variable lleva dentro la respuesta. En las agencias online el efecto es mucho menor: allí el 74&nbsp;% de las reservas canceladas tiene un país extranjero (en turoperadores, menos del 2&nbsp;%), señal de que el país se registra al reservar.</p>
 </div>
 </div>
 <p class="fcap" style="margin-top:8px">Porcentaje de reservas registradas como Portugal según cómo terminó la reserva</p>
@@ -150,8 +150,9 @@ svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg 
 <div class="cols">
 <div>
 <h2>Comparando lo comparable, Portugal deja de ser un caso aparte</h2>
-<p>En las agencias online el país es más fiable, porque lo introduce el propio cliente. Ahí Portugal (46,3&nbsp;%) cancela como Italia (45,8&nbsp;%) o Brasil (45,5&nbsp;%).</p>
-<p>Queda una diferencia de 12 puntos con la media internacional, un tercio de la que sugería el primer gráfico. Puede ser real, porque un viaje doméstico es más fácil de anular, y no es igual en los dos hoteles: 6 puntos en el urbano y 21 en el resort. Es una pregunta nueva que el explorador del final permite ver.</p>
+<p>En las agencias online el país es más fiable, porque se registra al reservar: tres de cada cuatro cancelaciones llevan un país extranjero. Ahí Portugal (46,3&nbsp;%) cancela como Italia (45,8&nbsp;%) o Brasil (45,5&nbsp;%).</p>
+<p>Queda una diferencia de 12 puntos con la media internacional, un tercio de la que sugería el primer gráfico. Y la antelación no la explica: los portugueses reservan más a última hora (una de cada cuatro reservas, en la última semana; los extranjeros, una de cada ocho), cuando apenas se cancela. Con el mismo hotel y la misma antelación, la diferencia es de unos 16 puntos: menos de la mitad de la inicial, pero no cero.</p>
+<p>Puede ser real, porque un viaje doméstico es más fácil de anular, y no es igual en los dos hoteles: 6 puntos en el urbano y 21 en el resort. Es una pregunta nueva que el explorador del final permite ver.</p>
 </div>
 <figure style="margin:0">
 <p class="fcap">Tasa de cancelación en agencias online (países con 1.000 o más reservas)</p>
@@ -167,7 +168,7 @@ svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg 
 <div>
 <h2>Lo que sí pesa: la antelación</h2>
 <p>La variable que mejor ordena el riesgo es el tiempo entre la reserva y la llegada. En reservas online sin depósito, la cancelación pasa del 8,1&nbsp;% en las hechas la última semana al 49,2&nbsp;% en las hechas con seis meses a un año en clientes internacionales, y del 11,7&nbsp;% al 73,4&nbsp;% en los registrados como Portugal.</p>
-<p>El patrón se repite en los dos hoteles. Es una asociación, no una causa: una reserva hecha con mucha antelación tiene más tiempo para cancelarse.</p>
+<p>El patrón se repite en los dos hoteles, y en todos los tramos las reservas portuguesas cancelan más: la antelación no explica la diferencia que queda. Es una asociación, no una causa: una reserva hecha con mucha antelación tiene más tiempo para cancelarse.</p>
 </div>
 <figure style="margin:0">
 <div class="legend" aria-hidden="true"><span><i class="sw prt"></i>Portugal</span><span><i class="sw int"></i>Internacional</span></div>
@@ -191,9 +192,9 @@ svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg 
 <ul class="lim">
 <li>Son solo dos hoteles y el periodo 2015–2017: los porcentajes no se pueden generalizar.</li>
 <li>Cómo registra el país el sistema del hotel es una inferencia coherente con los datos y con la advertencia de los autores, no un proceso documentado.</li>
-<li>Sin identificador de reserva, las filas idénticas probablemente son habitaciones de un grupo, aunque podrían ser duplicados.</li>
+<li>Sin identificador de reserva, las filas idénticas probablemente son habitaciones de un grupo, aunque podrían ser duplicados. Si se eliminan, la brecha en las agencias online apenas cambia (11 puntos).</li>
 <li>«Bloque» es nuestra lectura del patrón (mismo agente, misma fecha, filas idénticas): el conjunto de datos clasifica la mayoría de estas reservas como «Transient», no como «Contract», el tipo asociado a cupos.</li>
-<li>La brecha que queda en las agencias online (12 puntos; 6 en el hotel urbano y 21 en el resort) puede ser real y merece un análisis propio.</li>
+<li>La brecha que queda en las agencias online (12 puntos; unos 16 con el mismo hotel y la misma antelación) puede ser real y merece un análisis propio, sobre todo en el resort.</li>
 </ul>
 </section>
 
@@ -228,10 +229,11 @@ select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px s
 </section>
 
 <footer class="wrap" style="border-top:1px solid var(--rule);padding-block:32px 48px;font-size:14.5px;color:var(--ink2)">
-<style>footer p{max-width:90ch}</style>
-<p><b style="color:var(--ink)">Método.</b> Datos: Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <i>Data in Brief</i>, 22, 41–49. Limpieza y análisis en R (notebook hotel_bookings.R): se eliminan las reservas con 5 o más adultos, niños o bebés, con ADR igual o inferior a 0 o superior a 1.000 y las estancias sin noches o sin huéspedes; quedan 117.395. Las 467 reservas sin país se excluyen de las comparaciones por origen. Tasa de cancelación: reservas canceladas entre reservas del grupo.</p>
+<style>footer p{max-width:90ch}details.hallazgos{margin-top:18px}details.hallazgos summary{cursor:pointer;min-height:32px;color:var(--ink2)}details.hallazgos>div{overflow-x:auto;margin-top:8px}details.hallazgos table{min-width:760px;font-size:13.5px;line-height:1.45}details.hallazgos th{text-align:left;font-weight:600;color:var(--ink);padding:6px 8px;border-bottom:1px solid var(--ink2);vertical-align:bottom}details.hallazgos td{padding:8px;vertical-align:top;border-bottom:1px solid var(--rule)}details.hallazgos td:first-child{font-weight:600;color:var(--ink);width:22%}details.hallazgos td b{color:var(--ink)}</style>
+<p><b style="color:var(--ink)">Método.</b> Datos: Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <i>Data in Brief</i>, 22, 41–49. Limpieza y análisis en R (notebook hotel_bookings.R): se eliminan las reservas con 5 o más adultos, niños o bebés, con ADR igual o inferior a 0 o superior a 1.000 y las estancias sin noches o sin huéspedes; quedan 117.395. Las 467 reservas sin país se excluyen de las comparaciones por origen. Tasa de cancelación: reservas marcadas como canceladas (is_canceled = 1) entre reservas del grupo; incluye las 1.180 que no se presentaron («No-Show»). Las cifras «con el mismo hotel y la misma antelación» comparan cada combinación de hotel y tramo de antelación y la ponderan por su peso entre las reservas internacionales.</p>
 <p><b style="color:var(--ink)">Autoría.</b> Paula Pérez Monge. PEC 3, Analítica visual, data storytelling y presentación de resultados (UOC), diciembre de 2026.</p>
-<p><b style="color:var(--ink)">Herramientas.</b> Exploración y agregados en R (ggplot2, dplyr); los datos de esta página salen de la sección 10 del notebook (datos_viz.json). Visualización en HTML, CSS y D3.js 7.</p>
+<p><b style="color:var(--ink)">Herramientas.</b> Exploración y agregados en R (ggplot2, dplyr); los datos de esta página salen de la sección 10 del notebook (datos_viz.json) y las comprobaciones de robustez, de la sección 11. Visualización en HTML, CSS y D3.js 7. Paleta validada para daltonismo.</p>
+<details class="hallazgos"><summary><b style="color:var(--ink)">Cómo se eligió esta historia.</b> Tabla de hallazgos del análisis (notebook, sección 9)</summary><div><table><thead><tr><th>Posible insight</th><th>Evidencia que lo sustenta</th><th>Limitaciones o interpretaciones alternativas</th><th>Decisión y justificación</th></tr></thead><tbody><tr><td>La diferencia de cancelación entre las reservas de Portugal (58,1 %) y las internacionales (23,8 %) se debe sobre todo a bloques de grupo y a cómo se registra el país.</td><td>El 30,1 % de las reservas de Portugal son «Non Refund» y el 99,4 % de ellas se cancela; sin ellas, la brecha baja de 34 a 17 puntos. El 21/10/2015 se cancelaron 1.372 reservas, 1.335 del mismo agente. En turoperadores, las internacionales casi nunca cancelan (Alemania: 1 de 2.197) y el 98,7 % de los no-show figura como Portugal. En agencias online, donde el 74 % de las canceladas tiene país extranjero, Portugal (46,3 %) cancela como Italia (45,8 %) o Brasil (45,5 %).</td><td>El registro del país no está documentado: la explicación del check-in es una inferencia coherente con los datos y con el artículo original. En agencias online quedan 12 puntos (unos 16 con el mismo hotel y la misma antelación), sobre todo en el resort, que pueden ser reales. Sin identificador de reserva, las filas idénticas podrían ser duplicados. Solo dos hoteles, 2015–2017.</td><td><b>Elegido</b> como historia principal: contradice la primera lectura de los datos, se sostiene con cinco comprobaciones y evita una mala decisión, como usar el país para fijar depósitos o en un modelo predictivo.</td></tr><tr><td>La antelación es el factor más consistente: cuanto antes se reserva, más se cancela.</td><td>La cancelación sube del 9,7 % (0–7 días) al 68,0 % (más de 365). En agencias online sin depósito, del 8,1 % al 49,2 % en internacionales y del 11,7 % al 73,4 % en Portugal, en los dos hoteles.</td><td>Es una asociación, no una causa: una reserva hecha con más antelación tiene más tiempo para cancelarse.</td><td><b>Integrado</b> en la historia («Lo que sí pesa») y en las recomendaciones. No es la historia principal porque es un resultado esperado en la gestión hotelera.</td></tr><tr><td>El hotel «más caro» depende del mes: el urbano tiene un precio mediano más alto (100 € frente a 76,8 €), pero en verano el resort lo supera (189 € frente a 109,8 € en agosto).</td><td>Prueba de Mann-Whitney (p &lt; 0,001), con un tamaño del efecto moderado (r = 0,27), y precio mediano por mes de cada hotel.</td><td>El precio mezcla tipo de habitación, número de huéspedes, régimen y canal. Con más de 100.000 reservas casi cualquier diferencia es significativa: lo que importa es la magnitud.</td><td><b>Descartado</b>: es descriptivo y esperable (la estacionalidad de un hotel de playa) y no cambia ninguna decisión.</td></tr></tbody></table></div></details>
 </footer>
 
 <div id="tip" aria-hidden="true" hidden></div>
@@ -319,6 +321,7 @@ function lines(id, getSeries, ymax, minN) {
     holder.replaceChildren();
     const W = holder.clientWidth, H = holder.clientHeight, narrow = W < 520;
     const cats = CATS.filter(c => series.some(s => s.pts.some(p => p.a === c && p.n >= minN)));
+    if (!cats.length) { holder.append(mk('p', 'fcap', 'Ningún tramo llega a 50 reservas en esta selección.')); return; }
     const m = {t: 14, r: narrow ? 64 : 150, b: 34, l: 46};
     const x = d3.scalePoint().domain(cats).range([m.l, W - m.r]).padding(0.15);
     const y = d3.scaleLinear().domain([0, ymax]).range([H - m.b, m.t]);
@@ -355,7 +358,7 @@ const A0 = agg(() => true), A1 = agg(d => !d.nr), A2 = agg(d => !d.nr && d.s ===
 const heroRows = [
   {lab: 'Todas las reservas', sub: fN(A0.PRT.n + A0.INT.n) + ' con país conocido', a: A0},
   {lab: 'Sin las reservas «Non Refund»', sub: fN(A1.PRT.n + A1.INT.n) + ' reservas', a: A1},
-  {lab: 'Solo agencias online, sin «Non Refund»', sub: fN(A2.PRT.n + A2.INT.n) + ' reservas; el cliente escribe su país', a: A2}
+  {lab: 'Solo agencias online, sin «Non Refund»', sub: fN(A2.PRT.n + A2.INT.n) + ' reservas; el país se registra al reservar', a: A2}
 ].map(r => ({...r, p: rate(r.a.PRT), i: rate(r.a.INT), nP: r.a.PRT.n, nI: r.a.INT.n}));
 dumbbells('hero', heroRows, ['Reservas comparadas', 'Diferencia']);
 table('tv-hero', ['Comparación', 'Portugal', 'Internacional', 'Diferencia (puntos)', 'Reservas'], heroRows.map(r => [r.lab, pct(r.p), pct(r.i), f1((r.p - r.i) * 100), fN(r.nP + r.nI)]));
