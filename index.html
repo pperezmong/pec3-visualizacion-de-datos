@@ -14,6 +14,8 @@
     margin: 0 auto;
     padding: 20px;
   }
+  /* Títulos con serifa, como en un reportaje; el texto y los gráficos, en Arial */
+  h1, h2, .subtitulo { font-family: Georgia, "Times New Roman", serif; }
   h1 { font-size: 34px; line-height: 1.2; margin-bottom: 10px; }
   h2 { font-size: 24px; margin-top: 50px; padding-top: 25px; border-top: 1px solid #ddd; }
   h3 { font-size: 16px; margin: 20px 0 5px; }
@@ -50,6 +52,20 @@
   #resumen b { white-space: nowrap; }   /* que «58,1 %» no se parta entre dos líneas */
 
   footer { margin-top: 50px; padding-top: 10px; border-top: 1px solid #ddd; font-size: 14px; color: #555; }
+
+  /* Recuadro con el dato al pasar el ratón */
+  #tooltip {
+    position: fixed;
+    display: none;
+    pointer-events: none;
+    max-width: 260px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px 9px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
 </style>
 </head>
 <body>
@@ -183,6 +199,8 @@
 </table>
 </details>
 </footer>
+
+<div id="tooltip" aria-hidden="true"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
@@ -501,7 +519,7 @@ const cubo = [
 //   3. Gráficos de la historia, en el orden de la página
 //   4. Explorador
 // Todos los svg llevan viewBox: se dibujan una vez y el navegador los escala al ancho.
-// El texto que aparece al pasar el ratón es un elemento <title> de SVG.
+// Al pasar el ratón, un recuadro (#tooltip) muestra el dato de la marca que hay debajo.
 // =====================================================================
 
 
@@ -541,6 +559,28 @@ function tabla(selector, cabeceras, filas) {
   document.querySelector(selector).innerHTML = html + '</table>';
 }
 
+// Recuadro con el dato al pasar el ratón: uno solo para toda la página
+const tooltip = d3.select('#tooltip');
+
+// Lo muestra junto al ratón; si no cabe a la derecha o abajo, lo pone al otro lado
+function mostrarTooltip(evento, html) {
+  tooltip.style('display', 'block').html(html);
+  const ancho = tooltip.node().offsetWidth, alto = tooltip.node().offsetHeight;
+  const x = evento.clientX + 14 + ancho > innerWidth ? evento.clientX - ancho - 14 : evento.clientX + 14;
+  const y = evento.clientY + 14 + alto > innerHeight ? evento.clientY - alto - 14 : evento.clientY + 14;
+  tooltip.style('left', x + 'px').style('top', y + 'px');
+}
+function ocultarTooltip() {
+  tooltip.style('display', 'none');
+}
+
+// Engancha el recuadro a unas marcas: «texto» recibe el dato de cada marca y devuelve lo que se ve
+function conTooltip(seleccion, texto) {
+  seleccion
+    .on('mousemove', (evento, d) => mostrarTooltip(evento, texto(d)))
+    .on('mouseleave', ocultarTooltip);
+}
+
 
 // ---------- 2. Funciones de dibujo reutilizables ----------
 
@@ -560,7 +600,7 @@ function pesas(selector, filas, cabecera) {
   const fila = svg.selectAll('g').data(filas).join('g')
     .attr('transform', (f, i) => `translate(0, ${arriba + i * altoFila})`);
 
-  fila.append('title').text(f => `${f.etiqueta}\nPortugal: ${pct(f.portugal)} (${num(f.nPortugal)} reservas)\nInternacional: ${pct(f.internacional)} (${num(f.nInternacional)} reservas)`);
+  fila.call(conTooltip, f => `<b>${f.etiqueta}</b><br>Portugal: ${pct(f.portugal)} (${num(f.nPortugal)} reservas)<br>Internacional: ${pct(f.internacional)} (${num(f.nInternacional)} reservas)`);
   fila.append('line').attr('x2', ancho).attr('stroke', '#ddd');   // separador entre filas
   fila.append('text').attr('y', 20).attr('class', 'valor').text(f => f.etiqueta);
   fila.append('text').attr('y', 37).attr('class', 'suave')
@@ -605,7 +645,7 @@ function barras(selector, filas, maximo, ancho, referencia) {
 
   const fila = svg.selectAll('g').data(filas).join('g')
     .attr('transform', (f, i) => `translate(0, ${arriba + i * altoFila})`);
-  fila.append('title').text(f => `${f.etiqueta}: ${pct(f.valor)} (${num(f.reservas)} reservas)`);
+  fila.call(conTooltip, f => `<b>${f.etiqueta}</b><br>${f.reservas > 0 ? pct(f.valor) : '—'} · ${num(f.reservas)} reservas`);
   fila.append('text').attr('y', 20).text(f => f.etiqueta);
   fila.append('rect').attr('x', x(0)).attr('y', 6).attr('height', 18)
     .attr('width', f => x(f.valor) - x(0)).attr('fill', f => f.color);
@@ -659,7 +699,7 @@ function lineas(selector, series, maximo, minimo) {
     g.selectAll('circle').data(validos).join('circle')
       .attr('cx', p => x(p.tramo)).attr('cy', p => y(p.tasa)).attr('r', 5)
       .attr('fill', s.color).attr('stroke', 'white').attr('stroke-width', 2)
-      .append('title').text(p => `${s.nombre}, ${NOMBRE_TRAMO[p.tramo]}: ${pct(p.tasa)} (${num(p.reservas)} reservas)`);
+      .call(conTooltip, p => `<b>${s.nombre}</b> · ${p.tramo} días de antelación<br>${pct(p.tasa)} · ${num(p.reservas)} reservas`);
     if (validos.length > 0) finales.push({nombre: s.nombre, punto: validos[validos.length - 1]});
   }
 
@@ -725,7 +765,7 @@ tabla('#tabla-inicio', ['Comparación', 'Portugal', 'Internacional', 'Diferencia
       svg.append('rect').attr('x', x(inicio)).attr('y', y).attr('height', 28)
         .attr('width', x(inicio + parte) - x(inicio)).attr('fill', tipo.color)
         .attr('stroke', 'white').attr('stroke-width', 2)
-        .append('title').text(`${d.origen}: ${pct(parte)} ${tipo.nombre} (${num(d[tipo.clave])} reservas)`);
+        .call(conTooltip, () => `<b>${d.origen}</b><br>${pct(parte)} ${tipo.nombre} · ${num(d[tipo.clave])} reservas`);
       if (parte >= 0.15) {   // solo se rotulan los trozos anchos
         svg.append('text').attr('x', x(inicio) + 8).attr('y', y + 19)
           .attr('class', tipo.clave === 'nonRefund' ? 'blanco' : 'valor').text(pct(parte));
@@ -772,7 +812,24 @@ tabla('#tabla-inicio', ['Comparación', 'Portugal', 'Internacional', 'Diferencia
     .text('1.335 del mismo agente');
 
   const fechaLarga = f => f.getUTCDate() + ' ' + MESES[f.getUTCMonth()] + ' ' + f.getUTCFullYear();
-  const top10 = dias.slice().sort((a, b) => b.total - a.total).slice(0, 10);   // slice() copia antes de ordenar
+
+  // Ratón: las barras miden 1 px, así que una capa invisible encima del gráfico
+  // busca el día más cercano al ratón y lo marca con una línea
+  const guia = svg.append('line').attr('y1', 15).attr('y2', alto - 30).attr('stroke', '#555').style('display', 'none');
+  const diaMasCercano = d3.bisector(d => d.fecha).center;
+  svg.append('rect').attr('x', 45).attr('y', 15).attr('width', ancho - 55).attr('height', alto - 45)
+    .attr('fill', 'transparent')
+    .on('mousemove', evento => {
+      const d = dias[diaMasCercano(dias, x.invert(d3.pointer(evento)[0]))];
+      guia.style('display', null).attr('x1', x(d.fecha) + 0.5).attr('x2', x(d.fecha) + 0.5);
+      mostrarTooltip(evento, `<b>${fechaLarga(d.fecha)}</b><br>${num(d.total)} cancelaciones<br>«Non Refund»: ${num(d.nonRefund)} · resto: ${num(d.resto)}`);
+    })
+    .on('mouseleave', () => {
+      guia.style('display', 'none');
+      ocultarTooltip();
+    });
+
+  const top10 =dias.slice().sort((a, b) => b.total - a.total).slice(0, 10);   // slice() copia antes de ordenar
   tabla('#tabla-dias', ['Día de cancelación', 'Cancelaciones', '«Non Refund»', 'Resto'],
     top10.map(d => [fechaLarga(d.fecha), num(d.total), num(d.nonRefund), num(d.resto)]));
 }
